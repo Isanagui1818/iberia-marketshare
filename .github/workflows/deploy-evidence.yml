@@ -40,7 +40,10 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # Node 24 ships npm 11, which is what generated package-lock.json.
+          # npm 10 (Node 20) re-resolves the range-keyed overrides differently
+          # and fails `npm ci` with a bogus "lock file out of sync" error.
+          node-version: 24
           cache: npm
           cache-dependency-path: dashboards/evidence/package-lock.json
 
