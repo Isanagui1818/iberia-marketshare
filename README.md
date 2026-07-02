@@ -53,6 +53,7 @@ sql/
 ├── 03_gold_dmt/          DWH/TRA -> DMT : data marts for Power BI
 │   ├── pt/
 │   └── es/
+├── 04_gold_star_schema/  BI consumption star schema (source of dashboards/data)
 └── 99_shared/            conformed dimensions (calendar, units)
 
 powerbi/                  Power BI model as DAX (measures, field params) + notes
