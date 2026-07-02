@@ -51,10 +51,12 @@ h3 {{font-size:1.05rem !important; margin:.2rem 0 !important;}}
 .stButton button[kind="primary"] {{background:{C.MENU}; color:#fff; border:1px solid {C.MENU};}}
 </style>""", unsafe_allow_html=True)
 
-if "page" not in st.session_state:
-    st.session_state.page = "Menú"
 NAV = ["Menú", "Glosario", "Vista General", "Performance", "Evolución",
        "Segmento de Mercado", "Birth Rate", "Informe Dinámico"]
+if "page" not in st.session_state:
+    # deep-link: ?page=Vista%20General abre esa página directamente
+    qp = st.query_params.get("page")
+    st.session_state.page = qp if qp in NAV else "Menú"
 
 
 def goto(p):

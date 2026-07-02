@@ -75,6 +75,23 @@ period framework, tested), an **Evidence.dev** SQL/Markdown site, and a
 - **Evidence (live)** — <https://isanagui1818.github.io/iberia-marketshare/> (GitHub Pages)
 - **Looker Studio** — build kit only (pending publication)
 
+### Screenshots
+
+**Streamlit — Vista General** (KPIs, increment vs prior period, market Top 7 with the
+4-state comparison colours: green ▲ up · red ▼ down · orange – no change · gray ○ no
+prior period):
+
+![Streamlit — Vista General](docs/img/streamlit-vista-general.png)
+
+**Streamlit — Evolución** (time series of the top members of any dimension, 2022 → 2026):
+
+![Streamlit — Evolución](docs/img/streamlit-evolucion.png)
+
+**Evidence — Vista General** (the same report as BI-as-code: every figure is a SQL query,
+shown collapsed above each block):
+
+![Evidence — Vista General](docs/img/evidence-vista-general.png)
+
 ## Markets & sources
 
 | Market | Sources (anonymized) |
