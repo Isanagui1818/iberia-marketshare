@@ -24,6 +24,14 @@
     "jsonwebtoken": "9.0.0",
     "trim@<0.0.3": ">0.0.3",
     "axios": "^1.7.4",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "echarts": "6.1.0",
+    "prismjs": "^1.30.0",
+    "cookie": "^0.7.2",
+    "esbuild": "^0.25.0",
+    "nanoid@4": "^5.1.16",
+    "minimatch@9": "^9.0.9",
+    "vitest": "^3.2.6",
+    "@vitest/coverage-v8": "^3.2.6"
   }
 }

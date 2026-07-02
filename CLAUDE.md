@@ -106,9 +106,14 @@ measures + period windows are computed **in the page queries** (a `pidx` month i
   connectors (BigQuery, Snowflake, Databricks, Postgres, MySQL, MSSQL, SQLite, Trino,
   MotherDuck, CSV, source-javascript) were removed from `package.json` + `evidence.config.yaml`
   (they pulled a big vulnerable tree → ~64% fewer npm advisories). `typescript` is pinned to
-  `^5` in `overrides` (Evidence's `svelte2tsx` peer breaks on TS 6). Residual advisories are
-  Evidence's own build-time toolchain (vite/vitest/sveltekit) — npm's only fix is a breaking
-  downgrade to evidence v29, so left as-is (build-time only, not in the published site).
+  `^5` in `overrides` (Evidence's `svelte2tsx` peer breaks on TS 6). Further `overrides`
+  clear every fixable advisory: `echarts` 6.1 (the only runtime one — verified: build +
+  charts + the custom Top 7 tooltip all work), `prismjs`, `cookie`, `esbuild`, `nanoid@4`,
+  `minimatch@9`, `vitest`/`@vitest/coverage-v8` 3.2.6. Do NOT override `svelte` (Evidence
+  pins svelte 4 as an exact peer — a `svelte@5` override breaks resolution). Residual
+  advisories are only `svelte@4` / `vite@5` / `@sveltejs/kit` — locked by Evidence 40
+  itself with no patched compatible release; npm's only "fix" is a breaking downgrade to
+  evidence v29, so left as-is (build-time only, not in the published site).
   **Sandbox note**: `npm run sources` needs `extensions.duckdb.org` (DuckDB parquet wasm
   extension), which the agent network policy blocks — it works in CI/locally; `evidence build`
   itself completes here.
