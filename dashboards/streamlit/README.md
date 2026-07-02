@@ -31,6 +31,9 @@ market performance + Top 7) · `Performance` (field/KPI selectors, full metrics 
 the MES/L4M/YTD/TAM window model; selecting several months/years sums them and compares
 against the same period of the prior year(s) (`core.resolve`).
 
+**Deep links** — `?page=<name>` opens a page directly, e.g.
+[`?page=Vista%20General`](https://iberia-marketshare.streamlit.app/?page=Vista%20General).
+
 **Comparison convention** (charts, tables, KPIs): green ▲ up vs prior period · red ▼ down ·
 orange – no change · gray ○ no prior period to compare. **BPS returns 0** when there is no
 prior period. Bars show a 2-line hover tooltip: absolute total + variation vs the prior
