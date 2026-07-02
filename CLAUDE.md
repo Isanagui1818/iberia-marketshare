@@ -55,7 +55,10 @@ in `powerbi/dax/` (bulk-create with `tabular_editor_bulk.csx`).
 ## Streamlit app (`dashboards/streamlit/`)
 8 pages: Menú · Glosario · Vista General · Performance · Evolución · Segmento de Mercado ·
 Birth Rate · Informe Dinámico. `app.py` = nav + pages; `core.py` = data load, the period
-windows/measures and Spanish formatting. Theme navy `#002060` / accent `#1467BC`.
+windows/measures and Spanish formatting. Theme: ALL selection controls (top-nav active
+page, radios, multiselect chips, focus states — via theme `primaryColor` + the CSS block)
+use the menu navy `#002060`; the accent `#1467BC` remains only in chart palettes and KPI
+card titles.
 Run: `cd dashboards/streamlit && pip install -r requirements.txt && python -m streamlit run app.py`.
 - **Period selection**: Año + Mes are **multi-select** (with a "Todos" option), defaulting to
   the latest period. `core.resolve(years, months, tipo)` returns `(cur, prev, has_prior, multi)`:
