@@ -16,12 +16,22 @@ committed, so a fresh clone runs with no extra steps:
 
 ```bash
 cd dashboards/evidence
-npm install          # needs Node 18+
+npm install          # Node 24 recommended (see note below)
 npm run sources      # builds the DuckDB tables from ../data/*.csv
 npm run dev          # open http://localhost:3000
 ```
 
 `node_modules/` and the `.evidence/` build dir are gitignored.
+
+> **Node/npm version:** `package-lock.json` is generated with **npm 11 (Node 24)**, which
+> is also what CI builds with. `npm ci` under npm 10 (Node 20) re-resolves the
+> range-keyed `overrides` differently and fails with a bogus "lock file out of sync".
+>
+> **Security:** `package.json` keeps only the DuckDB datasource (unused connectors were
+> removed) and pins `overrides` for every fixable npm advisory (echarts 6, vitest 3.2.6,
+> prismjs, cookie, esbuild, nanoid, minimatch…). The remaining flagged packages
+> (`svelte@4` / `vite@5` / `@sveltejs/kit`) are pinned by Evidence itself with no patched
+> compatible release — build-time only, not shipped in the published site.
 
 ## Pages (mirror of the Streamlit report)
 
