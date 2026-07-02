@@ -18,7 +18,9 @@ where manufacturer is not null order by 1
 <ButtonGroup name=anio title="Año">
     <ButtonGroupItem valueLabel="2022" value="2022" />
     <ButtonGroupItem valueLabel="2023" value="2023" />
-    <ButtonGroupItem valueLabel="2024" value="2024" defaultValue="2024" />
+    <ButtonGroupItem valueLabel="2024" value="2024" />
+    <ButtonGroupItem valueLabel="2025" value="2025" />
+    <ButtonGroupItem valueLabel="2026" value="2026" defaultValue="2026" />
 </ButtonGroup>
 
 <ButtonGroup name=mes title="Mes">
@@ -28,12 +30,12 @@ where manufacturer is not null order by 1
     <ButtonGroupItem valueLabel="Abr" value="4" />
     <ButtonGroupItem valueLabel="May" value="5" />
     <ButtonGroupItem valueLabel="Jun" value="6" />
-    <ButtonGroupItem valueLabel="Jul" value="7" />
+    <ButtonGroupItem valueLabel="Jul" value="7" defaultValue="7" />
     <ButtonGroupItem valueLabel="Ago" value="8" />
     <ButtonGroupItem valueLabel="Sep" value="9" />
     <ButtonGroupItem valueLabel="Oct" value="10" />
     <ButtonGroupItem valueLabel="Nov" value="11" />
-    <ButtonGroupItem valueLabel="Dic" value="12" defaultValue="12" />
+    <ButtonGroupItem valueLabel="Dic" value="12" />
 </ButtonGroup>
 
 <ButtonGroup name=win title="Ventana de período">

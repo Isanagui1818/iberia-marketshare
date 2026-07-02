@@ -34,9 +34,14 @@ All are licensed market panels in reality → kept generic. Infra/schema names a
 (`BRONZE_STG`, `SILVER_DWH`, `SILVER_TRA`, `GOLD_DMT`).
 
 ## Dashboard star schema (the data the dashboards consume)
-The synthetic dataset (`dashboards/data/*.csv`, generated to mirror the Power BI model):
-- **FACT_TABLE** (~81k rows): `Period ID, Product ID, Channel ID, Sales Type ID,
+The synthetic dataset (`dashboards/data/*.csv`, generated to mirror the Power BI model),
+covering **2022-01 → 2026-07** (55 monthly periods):
+- **FACT_TABLE** (~127k rows): `Period ID, Product ID, Channel ID, Sales Type ID,
   KPI Flag ID, Category ID, Product Pack, KPI Value` — 4 KPI flags populated.
+- **Orange demo cases**: four recent company-months are exact repeats of their prior
+  month (all KPI flags), so the "no change" orange state is reachable with the MES
+  window: Compañía 13 @ 2026-07, Compañía 04 @ 2026-05, Compañía 01 @ 2026-02,
+  Compañía 05 @ 2025-10. Don't "fix" these as anomalies — they are intentional.
 - **FACT_BIRTH_RATE**: `Year, Month Short, KPI Value, Period ID` — context series, joined
   only via `DIM_CALENDAR[Period ID]`.
 - **DIM_PROD** (120, 19 companies, focal = `Compañía SN`): Product, Brand, Sub Brand,
@@ -60,6 +65,7 @@ page, radios, multiselect chips, focus states — via theme `primaryColor` + the
 use the menu navy `#002060`; the accent `#1467BC` remains only in chart palettes and KPI
 card titles.
 Run: `cd dashboards/streamlit && pip install -r requirements.txt && python -m streamlit run app.py`.
+- **Deep links**: `?page=<nav name>` (e.g. `?page=Vista%20General`) opens that page directly.
 - **Period selection**: Año + Mes are **multi-select** (with a "Todos" option), defaulting to
   the latest period. `core.resolve(years, months, tipo)` returns `(cur, prev, has_prior, multi)`:
   a single (year, month) keeps the MES/L4M/YTD/TAM window model (compare vs the preceding
