@@ -47,8 +47,8 @@ h3 {{font-size:1.05rem !important; margin:.2rem 0 !important;}}
 .stButton button {{font-weight:700; font-size:.82rem; line-height:1.15;
                    white-space:normal; padding:.45rem .3rem; min-height:2.6rem;}}
 .stButton button[kind="secondary"] {{background:#fff; color:{C.NAVY}; border:1px solid #c9d6ef;}}
-.stButton button[kind="secondary"]:hover {{border-color:{C.ACCENT}; color:{C.ACCENT};}}
-.stButton button[kind="primary"] {{background:{C.ACCENT}; color:#fff; border:1px solid {C.ACCENT};}}
+.stButton button[kind="secondary"]:hover {{border-color:{C.MENU}; color:{C.MENU};}}
+.stButton button[kind="primary"] {{background:{C.MENU}; color:#fff; border:1px solid {C.MENU};}}
 </style>""", unsafe_allow_html=True)
 
 if "page" not in st.session_state:

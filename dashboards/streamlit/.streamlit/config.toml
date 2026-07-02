@@ -1,5 +1,6 @@
 [theme]
-primaryColor = "#1467BC"
+# azul del menú (C.MENU): unifica radios, chips de multiselect y focos con los botones
+primaryColor = "#002060"
 backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#EEF2F8"
 textColor = "#0A2A66"
