@@ -35,9 +35,11 @@ LEFT JOIN ...
 WHERE rn = 1;
 ```
 
-Each script is followed by an **idempotent reload**: a `DELETE` of the affected periods
-in the target, scoped to the same incremental window, so re-running a load replaces a
-period rather than duplicating it.
+The **PT scripts** pair the insert with an **idempotent reload**: a preceding `DELETE` of
+the periods present in the new staging window (the staging period is normalized with the
+same expression the insert uses), so re-running a load replaces a period rather than
+duplicating it. The **ES scripts** are append-only: the high-watermark window plus the
+dedup step make re-runs safe without a delete.
 
 ## Incremental load (high-watermark)
 

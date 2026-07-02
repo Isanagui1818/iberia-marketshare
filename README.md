@@ -19,8 +19,8 @@ nutrition) across two markets — **Spain (ES)** and **Portugal (PT)** — built
   channel, sales type, units) shared across markets and sources.
 - **Multi-source integration**: ~11 heterogeneous market panels normalized into a single
   fact model, each with its own date format, key structure and channel taxonomy.
-- **Incremental loading**: high-watermark pattern on `LOA_DAT` (load timestamp) with
-  idempotent delete-by-period reload.
+- **Incremental loading**: high-watermark pattern on `LOA_DAT` (load timestamp); the PT
+  panels add an idempotent delete-by-period reload.
 - **Deduplication**: `ROW_NUMBER()` over business keys to keep the latest version of each
   record.
 - **Surrogate keys & fallbacks**: SHA-256 product hashing and a `99` "not-assigned"
@@ -60,7 +60,7 @@ dashboards/               BI layer on the synthetic data — 3 comparable builds
 ├── data/                 star schema exported to CSV (synthetic, committed)
 ├── streamlit/            Python app (built & tested)
 ├── evidence/             BI-as-code (SQL + Markdown)
-└── looker-studio/        no-code build kit + flattened data
+└── looker-studio/        no-code build kit + make_flat_fact.py (generates the flat CSV)
 ```
 
 ## Dashboards

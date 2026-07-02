@@ -23,7 +23,9 @@ market performance + Top 7) · `Performance` (field/KPI selectors, full metrics 
 - `core.py` — data load, the period framework (MES/L4M/YTD/TAM + `-1`/LY, with empty
   windows at the data boundary), the measures (Ventas, Market Share, BPS, %Peso, growth),
   the comparison colors/arrows and European number formatting.
-- `.streamlit/config.toml` — navy/blue theme matching the report.
+- `.streamlit/config.toml` — theme matching the report: all selection controls (nav,
+  radios, multiselect chips, focus) use the menu navy `#002060`; the lighter accent
+  `#1467BC` remains in chart palettes and KPI card titles.
 
 **Period selection** — Año and Mes are multi-select (with "Todos"): a single year+month uses
 the MES/L4M/YTD/TAM window model; selecting several months/years sums them and compares
