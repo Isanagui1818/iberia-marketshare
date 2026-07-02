@@ -11,8 +11,8 @@
 *.csv linguist-generated=true
 *.pbit linguist-ignored
 
-# Exclude entire folders from language detection
-dashboards/** linguist-ignored
+# Exclude BI artifacts from language detection (the Tabular Editor .csx would
+# misreport as C#). dashboards/ IS counted: its Python/SQL are first-class code here.
 powerbi/** linguist-ignored
 
 # Explicitly mark your actual languages
