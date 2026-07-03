@@ -41,10 +41,10 @@ FIELDS = {"Área de Negocio": "Business Area", "Compañía": "Manufacturer", "Ca
           "SubCanal": "SubChannel", "Marca": "Brand", "Sub Marca": "Sub Brand",
           "Producto": "Product", "Formato": "Format", "Market": "Market", "Etapa": "Etapas",
           "País": "Country Name"}
-# filtro de país: botón-bandera -> Country Code (None = ambos países). Etiquetas cortas
-# para que el control quepa en la barra de filtros (en Windows los emojis de bandera se
-# renderizan como las letras ES/PT, que siguen siendo legibles).
-PAISES = {"🇪🇸🇵🇹": None, "🇪🇸": "ES", "🇵🇹": "PT"}
+# filtro de país: etiqueta -> Country Code (None = ambos países). Iniciales en texto
+# plano (idénticas en Streamlit y Evidence): los emojis de bandera no se renderizan en
+# Windows, así que se usan las iniciales directamente.
+PAISES = {"ES-PT": None, "ES": "ES", "PT": "PT"}
 PAIS_NOMBRE = {None: "Ambos", "ES": "España", "PT": "Portugal"}
 
 

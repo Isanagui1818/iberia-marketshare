@@ -36,9 +36,9 @@ select distinct metric from marketshare.fact_full order by 1
 </ButtonGroup>
 
 <ButtonGroup name=pais title="País">
-    <ButtonGroupItem valueLabel="🇪🇸🇵🇹 Ambos" value="ALL" defaultValue="ALL" />
-    <ButtonGroupItem valueLabel="🇪🇸 España" value="ES" />
-    <ButtonGroupItem valueLabel="🇵🇹 Portugal" value="PT" />
+    <ButtonGroupItem valueLabel="ES-PT" value="ALL" defaultValue="ALL" />
+    <ButtonGroupItem valueLabel="ES" value="ES" />
+    <ButtonGroupItem valueLabel="PT" value="PT" />
 </ButtonGroup>
 
 <ButtonGroup name=win title="Ventana de comparación">
