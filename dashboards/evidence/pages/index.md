@@ -20,8 +20,9 @@ Análisis de **cuota de mercado** de la industria de nutrición especializada (F
 **España y Portugal**. Mide ventas, market share, crecimiento y participación (%Peso) por
 compañía, categoría, canal, marca y producto, en distintos horizontes temporales —
 **MES, L4M, YTD y TAM** — con comparativas frente al período anterior y al mismo período
-del año anterior. Cada página incluye un filtro de **país** (🇪🇸 España ·
-🇵🇹 Portugal · Ambos): España concentra ~70 % del valor del mercado y Portugal ~30 %.
+del año anterior. Cada página incluye un filtro de **país** (**ES-PT** ambos ·
+**ES** España · **PT** Portugal): España concentra ~70 % del valor del mercado y
+Portugal ~30 %.
 
 ## Páginas
 

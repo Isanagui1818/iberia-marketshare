@@ -70,8 +70,8 @@ The same synthetic data, surfaced three ways so you can compare —
 see [`dashboards/`](dashboards/): a **Streamlit** Python app (full dynamic
 period framework, tested), an **Evidence.dev** SQL/Markdown site, and a
 **Looker Studio** build kit. Every page carries a **country filter**
-(🇪🇸 España · 🇵🇹 Portugal · both) — Spain holds ~70 % of the market value and
-Portugal ~30 %, and market share is computed within the selected market. Two are already published to a free public link:
+(**ES-PT** both · **ES** Spain · **PT** Portugal) — Spain holds ~70 % of the market
+value and Portugal ~30 %, and market share is computed within the selected market. Two are already published to a free public link:
 
 - **Streamlit (live)** — <https://iberia-marketshare.streamlit.app/>
 - **Evidence (live)** — <https://isanagui1818.github.io/iberia-marketshare/> (GitHub Pages)

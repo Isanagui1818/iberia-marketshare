@@ -8,9 +8,9 @@ en las medidas de cuota; se muestra como variable explicativa del mercado de nut
 infantil. Con **Ambos** se dibujan las dos series (España y Portugal).
 
 <ButtonGroup name=pais title="País">
-    <ButtonGroupItem valueLabel="🇪🇸🇵🇹 Ambos" value="ALL" defaultValue="ALL" />
-    <ButtonGroupItem valueLabel="🇪🇸 España" value="ES" />
-    <ButtonGroupItem valueLabel="🇵🇹 Portugal" value="PT" />
+    <ButtonGroupItem valueLabel="ES-PT" value="ALL" defaultValue="ALL" />
+    <ButtonGroupItem valueLabel="ES" value="ES" />
+    <ButtonGroupItem valueLabel="PT" value="PT" />
 </ButtonGroup>
 
 ```sql natalidad

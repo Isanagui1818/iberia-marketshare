@@ -85,7 +85,7 @@ def filtros(solo_fecha=False):
     c = st.columns([1.35, 1, 1, 1, 1, 1, 1, 1, 1])
     with c[0]:
         pais_lbl = st.segmented_control("País", list(C.PAISES), default=list(C.PAISES)[0],
-                                        key="f_pais", help="🇪🇸🇵🇹 Ambos · 🇪🇸 España · 🇵🇹 Portugal")
+                                        key="f_pais", help="ES-PT Ambos · ES España · PT Portugal")
     pais = C.PAISES.get(pais_lbl)   # deseleccionado -> None -> ambos
     anio_raw = c[1].multiselect("Año", ["Todos"] + years, default=[ly], key="f_anio")
     mes_raw = c[2].multiselect("Mes", ["Todos"] + C.MESES, default=[C.MESES[lm - 1]], key="f_mes")

@@ -5,7 +5,7 @@ to CSV, so the dashboards are self-contained and deployable. **All synthetic/ano
 safe to commit (unlike the source workbook, these are tracked on purpose).
 
 - `DIM_*.csv`, `FACT_TABLE.csv`, `FACT_BIRTH_RATE.csv` — the model tables (one per file).
-- **Country split**: `DIM_COUNTRY.csv` (🇪🇸 España / 🇵🇹 Portugal) + a `Country ID` FK on
+- **Country split**: `DIM_COUNTRY.csv` (ES España / PT Portugal) + a `Country ID` FK on
   both facts. Spain holds ~70 % of the market value and Portugal ~30 %; the assignment is
   deterministic per product×channel×sales-type×pack combo (never per period/measure), so
   the "Ambos" view equals the pre-split model exactly. Generated/refreshed with
