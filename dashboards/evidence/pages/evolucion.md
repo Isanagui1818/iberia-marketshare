@@ -27,11 +27,7 @@ select distinct metric from marketshare.fact_full order by 1
     <DropdownOption valueLabel="País"            value="country" />
 </Dropdown>
 
-<ButtonGroup name=pais title="País">
-    <ButtonGroupItem valueLabel="ES-PT" value="ALL" defaultValue="ALL" />
-    <ButtonGroupItem valueLabel="ES" value="ES" />
-    <ButtonGroupItem valueLabel="PT" value="PT" />
-</ButtonGroup>
+<PaisInput/>
 
 <ButtonGroup name=kpi title="KPI">
     <ButtonGroupItem valueLabel="Ventas"       value="ventas" defaultValue="ventas" />

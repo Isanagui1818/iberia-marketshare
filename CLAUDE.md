@@ -74,10 +74,11 @@ use the menu navy `#002060`; the accent `#1467BC` remains only in chart palettes
 card titles.
 Run: `cd dashboards/streamlit && pip install -r requirements.txt && python -m streamlit run app.py`.
 - **Deep links**: `?page=<nav name>` (e.g. `?page=Vista%20General`) opens that page directly.
-- **Country filter**: first control of the filter bar, a `st.segmented_control` with the
-  plain-text labels `ES-PT` / `ES` / `PT` (`core.PAISES`; ES-PT = None = ambos). Same
-  labels in the Evidence ButtonGroups — keep the two apps identical (flag emojis were
-  dropped: they don't render on Windows). It feeds `apply_filters(..., pais=)`, so it filters
+- **Country filter**: first control of the filter bar, a `st.segmented_control` whose
+  labels are **mini-flag PNGs** (`streamlit/assets/flags/{es,pt}.png`, public domain from
+  flagcdn) embedded as markdown data-URIs by `core._flag` (`core.PAISES`; ES+PT = None =
+  ambos; alt text ES/PT if images fail). Flag emojis were rejected (don't render on
+  Windows) and plain PNGs work everywhere. It feeds `apply_filters(..., pais=)`, so it filters
   numerator AND denominator: share with a country selected = share within that national
   market. Birth Rate plots one series per country (both when "Ambos"). "País" is also a
   breakdown field in `core.FIELDS`.
@@ -100,8 +101,13 @@ Same 8-page report in BI-as-code (SQL + Markdown). Built, run and verified local
 SvelteKit scaffolding (`package.json`, etc.) is committed (`npm install && npm run sources &&
 npm run dev`). Period = Año + Mes `ButtonGroup`s; the window type is a third `ButtonGroup`;
 measures + period windows are computed **in the page queries** (a `pidx` month index).
-Every data page has a **country `ButtonGroup`** (`name=pais`, values ALL/ES/PT, labels
-`ES-PT`/`ES`/`PT` — identical to Streamlit); each query filters with
+Every data page has a **country selector with mini-flag PNGs** — the custom component
+**`components/PaisInput.svelte`** (auto-imported by Evidence from `components/`), because
+the native ButtonGroup only takes plain-text labels. It writes `inputs.pais` (ALL/ES/PT)
+via `getInputContext()` exactly like ButtonGroup; it reuses ButtonGroup's Tailwind class
+strings verbatim (Tailwind does NOT scan `components/`, so only classes already compiled
+into core-components work — use inline styles for anything else). The PNGs live in
+`components/flags/` and Vite inlines them as data-URIs. Each query filters with
 `and ('${inputs.pais}' = 'ALL' or f.country_code = '${inputs.pais}')` — remember to add it
 to BOTH numerator and denominator CTEs of any new query. `fact_full` exposes
 `country_code`/`country` (from DIM_COUNTRY); "País" (`country`) is also an option in the
