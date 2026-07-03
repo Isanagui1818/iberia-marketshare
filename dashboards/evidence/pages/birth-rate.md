@@ -7,11 +7,7 @@ Serie de **contexto** del informe: tasa de natalidad (‰) por período y país.
 en las medidas de cuota; se muestra como variable explicativa del mercado de nutrición
 infantil. Con **Ambos** se dibujan las dos series (España y Portugal).
 
-<ButtonGroup name=pais title="País">
-    <ButtonGroupItem valueLabel="ES-PT" value="ALL" defaultValue="ALL" />
-    <ButtonGroupItem valueLabel="ES" value="ES" />
-    <ButtonGroupItem valueLabel="PT" value="PT" />
-</ButtonGroup>
+<PaisInput/>
 
 ```sql natalidad
 select period_name, year, country, birth_rate

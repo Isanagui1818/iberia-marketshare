@@ -1,8 +1,9 @@
 """Lógica del informe Market Data SN: carga, framework de período y medidas.
 Replica el modelo Power BI (Ventas / Market Share / BPS / %Peso / crecimientos)
 sobre los datos sintéticos. Todo en euros/unidades anonimizadas."""
-from pathlib import Path
+import base64
 import math
+from pathlib import Path
 import pandas as pd
 import streamlit as st
 
@@ -41,10 +42,19 @@ FIELDS = {"Área de Negocio": "Business Area", "Compañía": "Manufacturer", "Ca
           "SubCanal": "SubChannel", "Marca": "Brand", "Sub Marca": "Sub Brand",
           "Producto": "Product", "Formato": "Format", "Market": "Market", "Etapa": "Etapas",
           "País": "Country Name"}
-# filtro de país: etiqueta -> Country Code (None = ambos países). Iniciales en texto
-# plano (idénticas en Streamlit y Evidence): los emojis de bandera no se renderizan en
-# Windows, así que se usan las iniciales directamente.
-PAISES = {"ES-PT": None, "ES": "ES", "PT": "PT"}
+# filtro de país: etiqueta -> Country Code (None = ambos países). Las etiquetas son
+# mini-banderas PNG versionadas en assets/flags (los emojis de bandera no se renderizan
+# en Windows), embebidas como data-URI en el markdown del control; el texto alternativo
+# ES/PT se muestra si la imagen no cargara. Mismo aspecto en Evidence (components/PaisInput).
+_FLAGS = Path(__file__).resolve().parent / "assets" / "flags"
+
+
+def _flag(code):
+    b64 = base64.b64encode((_FLAGS / f"{code.lower()}.png").read_bytes()).decode()
+    return f"![{code.upper()}](data:image/png;base64,{b64})"
+
+
+PAISES = {_flag("es") + " " + _flag("pt"): None, _flag("es"): "ES", _flag("pt"): "PT"}
 PAIS_NOMBRE = {None: "Ambos", "ES": "España", "PT": "Portugal"}
 
 

@@ -35,11 +35,7 @@ select distinct metric from marketshare.fact_full order by 1
     <ButtonGroupItem valueLabel="Dic" value="12" />
 </ButtonGroup>
 
-<ButtonGroup name=pais title="País">
-    <ButtonGroupItem valueLabel="ES-PT" value="ALL" defaultValue="ALL" />
-    <ButtonGroupItem valueLabel="ES" value="ES" />
-    <ButtonGroupItem valueLabel="PT" value="PT" />
-</ButtonGroup>
+<PaisInput/>
 
 <ButtonGroup name=win title="Ventana de comparación">
     <ButtonGroupItem valueLabel="L4M" value="L4M" defaultValue="L4M" />

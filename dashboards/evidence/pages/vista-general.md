@@ -38,11 +38,7 @@ where manufacturer is not null order by 1
     <ButtonGroupItem valueLabel="Dic" value="12" />
 </ButtonGroup>
 
-<ButtonGroup name=pais title="País">
-    <ButtonGroupItem valueLabel="ES-PT" value="ALL" defaultValue="ALL" />
-    <ButtonGroupItem valueLabel="ES" value="ES" />
-    <ButtonGroupItem valueLabel="PT" value="PT" />
-</ButtonGroup>
+<PaisInput/>
 
 <ButtonGroup name=win title="Ventana de período">
     <ButtonGroupItem valueLabel="MES" value="MES" />
