@@ -20,6 +20,15 @@ SELECT
     "Current Year", "Current Month"
 FROM SILVER_DWH.DIM_CALENDAR;           -- 99_shared/dim_calendar.sql
 
+-- País: dimensión conformada del split ES/PT. Cada fila del mart consolidado
+-- llega etiquetada con el mercado de su panel de origen (paneles PT -> PT,
+-- paneles ES -> ES), así que el país baja al esquema en estrella como FK.
+CREATE OR REPLACE TABLE GOLD_STAR.DIM_COUNTRY AS
+SELECT * FROM VALUES
+    (1, 'ES', 'España',   '🇪🇸'),
+    (2, 'PT', 'Portugal', '🇵🇹')
+AS DIM_COUNTRY ("Country ID", "Country Code", "Country Name", "Flag");
+
 CREATE OR REPLACE TABLE GOLD_STAR.DIM_SOURCE (
     "Source ID"   INTEGER,
     "Source Name" STRING                -- Panel A / Panel B / Internal ...
@@ -89,6 +98,7 @@ WITH base AS (
     SELECT PER_DSC AS "Period ID", PDT_COD AS "Product ID", CHL_COD AS "Channel ID",
            SAL_TYP_COD AS "Sales Type ID", CTG_COD AS "Category ID", PDT_PCK AS "Product Pack",
            CASE WHEN KPI = 'VOL' THEN 1 ELSE 2 END AS "KPI Flag ID",
+           CASE WHEN MKT_COD = 'PT' THEN 2 ELSE 1 END AS "Country ID",  -- mercado del panel de origen
            SO_VALUE AS "KPI Value"
     FROM GOLD_DMT.FACT_MARKETSHARE_ALL          -- consolidated ES+PT gold mart
 ),
@@ -102,15 +112,15 @@ uw AS (   -- peso por unidad a partir del Format
     FROM GOLD_STAR.DIM_PROD
 )
 SELECT "Period ID","Product ID","Channel ID","Sales Type ID","KPI Flag ID","Category ID",
-       "Product Pack","KPI Value"
+       "Country ID","Product Pack","KPI Value"
 FROM base
 UNION ALL  -- KPI Flag 3 = Units (derivado del Volumen Kg)
 SELECT b."Period ID", b."Product ID", b."Channel ID", b."Sales Type ID", 3, b."Category ID",
-       b."Product Pack", ROUND(b."KPI Value" / NULLIF(u.unit_weight,0))
+       b."Country ID", b."Product Pack", ROUND(b."KPI Value" / NULLIF(u.unit_weight,0))
 FROM base b JOIN uw u ON b."Product ID" = u."Product ID" WHERE b."KPI Flag ID" = 1
 UNION ALL  -- KPI Flag 4 = Volumen L (Kg * Conversor LKG)
 SELECT b."Period ID", b."Product ID", b."Channel ID", b."Sales Type ID", 4, b."Category ID",
-       b."Product Pack", ROUND(b."KPI Value" * u."Conversor LKG", 2)
+       b."Country ID", b."Product Pack", ROUND(b."KPI Value" * u."Conversor LKG", 2)
 FROM base b JOIN uw u ON b."Product ID" = u."Product ID" WHERE b."KPI Flag ID" = 1;
 
 -- ----------------------------------------------------------------------------
@@ -121,13 +131,16 @@ SELECT
     YEAR(c."Date")                                   AS "Year",
     UPPER(LEFT(MONTHNAME(c."Date"), 3))              AS "Month Short",   -- JAN..DEZ
     b.BIRTH_RATE                                     AS "KPI Value",
-    c."Period ID"                                    AS "Period ID"
+    c."Period ID"                                    AS "Period ID",
+    CASE WHEN b.MKT_COD = 'PT' THEN 2 ELSE 1 END     AS "Country ID"     -- una serie por país
 FROM GOLD_DMT.FACT_BIRTH_RATE b
 JOIN GOLD_STAR.DIM_CALENDAR c ON b.PER_DSC = c."Period ID";
 
 /* Notes
    - Exported to dashboards/data/*.csv (synthetic, committed) for the BI builds.
    - FACT_TABLE has all 4 KPI flags populated; Volume(L)/Units are derived as above.
+   - Country comes from the origin panel's market (never from the period/measure), so a
+     product×channel combo lives in exactly one country and "Ambos" equals the full model.
    - Market Share in the BI layer = value within DIM_PROD."Manufacturer"; BPS = share
      delta x 10000; %Peso = share within the selected breakdown field.
    - Keep this file in sync whenever the dataset columns change (see CLAUDE.md). */

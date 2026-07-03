@@ -16,6 +16,7 @@ OUT = DATA / "flat_fact_for_looker.csv"
 
 # columnas de la tabla ancha, en el orden que documenta el kit de Looker
 COLS = ["Period ID", "Date", "Year", "Quarter", "Month Long", "Period Name",
+        "Country Code", "Country Name",
         "Product", "Brand", "Sub Brand", "Manufacturer", "Business Area",
         "Category", "Sub Category", "Market", "Format", "Etapas",
         "Channel", "SubChannel", "Type Channel", "KPI Flag", "KPI Value"]
@@ -34,7 +35,9 @@ def build():
             .merge(read("DIM_CHANNEL")[["Channel ID", "Channel", "SubChannel", "Type Channel"]],
                    on="Channel ID", how="left")
             .merge(read("DIM_UNITS")[["KPI Flag ID", "KPI Flag"]],
-                   on="KPI Flag ID", how="left"))
+                   on="KPI Flag ID", how="left")
+            .merge(read("DIM_COUNTRY")[["Country ID", "Country Code", "Country Name"]],
+                   on="Country ID", how="left"))
     return flat[COLS]
 
 

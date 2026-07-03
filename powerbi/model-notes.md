@@ -6,9 +6,9 @@ Reproduces the dashboards on the **synthetic** dataset
 
 ## 1. Load
 
-Power BI Desktop → **Get Data → Excel** → import the 8 data tables:
+Power BI Desktop → **Get Data → Excel** → import the 9 data tables:
 `FACT_TABLE`, `DIM_CALENDAR`, `DIM_PROD`, `DIM_CHANNEL`, `DIM_SALES_TYPE`, `DIM_UNITS`,
-`DIM_CATEGORY`, `DIM_SOURCE`. The helper/parameter tables are **not** imported — they are
+`DIM_CATEGORY`, `DIM_SOURCE`, `DIM_COUNTRY`. The helper/parameter tables are **not** imported — they are
 created as DAX (see [`dax/`](dax/)).
 
 ## 2. Relationships (star schema)
@@ -21,6 +21,7 @@ created as DAX (see [`dax/`](dax/)).
 | `Sales Type ID`  | `DIM_SALES_TYPE[Sales Type ID]` | many-to-one |
 | `KPI Flag ID`    | `DIM_UNITS[KPI Flag ID]`      | many-to-one |
 | `Category ID`    | `DIM_CATEGORY[Category ID]`   | many-to-one |
+| `Country ID`     | `DIM_COUNTRY[Country ID]`     | many-to-one |
 | `DIM_CATEGORY[Source ID]` | `DIM_SOURCE[Source ID]` | many-to-one (snowflake) |
 
 > Do **not** also relate `DIM_PROD[Category ID] → DIM_CATEGORY`: it would create a

@@ -49,7 +49,14 @@ select distinct metric from marketshare.fact_full order by 1
     <DropdownOption valueLabel="Formato"         value="format" />
     <DropdownOption valueLabel="Market"          value="market" />
     <DropdownOption valueLabel="Etapa"           value="etapas" />
+    <DropdownOption valueLabel="País"            value="country" />
 </Dropdown>
+
+<ButtonGroup name=pais title="País">
+    <ButtonGroupItem valueLabel="🇪🇸🇵🇹 Ambos" value="ALL" defaultValue="ALL" />
+    <ButtonGroupItem valueLabel="🇪🇸 España" value="ES" />
+    <ButtonGroupItem valueLabel="🇵🇹 Portugal" value="PT" />
+</ButtonGroup>
 
 <ButtonGroup name=win title="Ventana de período">
     <ButtonGroupItem valueLabel="MES" value="MES" />
@@ -80,6 +87,7 @@ with base as (
                  + cast('${inputs.mes}' as integer) as aidx
     ) a
     where f.metric = '${inputs.metrica.value}'
+      and ('${inputs.pais}' = 'ALL' or f.country_code = '${inputs.pais}')
 ),
 tot as (select sum(value) filter (where bucket = 'cur') as mkt_cur from base),
 agg as (

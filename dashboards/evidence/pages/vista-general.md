@@ -38,6 +38,12 @@ where manufacturer is not null order by 1
     <ButtonGroupItem valueLabel="Dic" value="12" />
 </ButtonGroup>
 
+<ButtonGroup name=pais title="País">
+    <ButtonGroupItem valueLabel="🇪🇸🇵🇹 Ambos" value="ALL" defaultValue="ALL" />
+    <ButtonGroupItem valueLabel="🇪🇸 España" value="ES" />
+    <ButtonGroupItem valueLabel="🇵🇹 Portugal" value="PT" />
+</ButtonGroup>
+
 <ButtonGroup name=win title="Ventana de período">
     <ButtonGroupItem valueLabel="MES" value="MES" />
     <ButtonGroupItem valueLabel="L4M" value="L4M" defaultValue="L4M" />
@@ -67,6 +73,7 @@ with base as (
                  + cast('${inputs.mes}' as integer) as aidx
     ) a
     where f.metric = '${inputs.metrica.value}'
+      and ('${inputs.pais}' = 'ALL' or f.country_code = '${inputs.pais}')
 ),
 m as (
     select
@@ -125,6 +132,7 @@ with mkt as (
         sum(value) filter (where year = cast('${inputs.anio}' as integer) - 1) as mkt_prev
     from marketshare.fact_full
     where metric = '${inputs.metrica.value}'
+      and ('${inputs.pais}' = 'ALL' or country_code = '${inputs.pais}')
     group by 1, 2
 ),
 comp as (
@@ -134,6 +142,7 @@ comp as (
     from marketshare.fact_full
     where metric = '${inputs.metrica.value}'
       and manufacturer = '${inputs.compania.value}'
+      and ('${inputs.pais}' = 'ALL' or country_code = '${inputs.pais}')
     group by 1
 )
 select m.month_number, m.mes,
@@ -211,6 +220,7 @@ with base as (
                  + cast('${inputs.mes}' as integer) as aidx
     ) a
     where f.metric = '${inputs.metrica.value}'
+      and ('${inputs.pais}' = 'ALL' or f.country_code = '${inputs.pais}')
 ),
 tot as (select sum(value) filter (where bucket = 'cur') as mkt_cur from base),
 agg as (
@@ -264,6 +274,7 @@ with base as (
                  + cast('${inputs.mes}' as integer) as aidx
     ) a
     where f.metric = '${inputs.metrica.value}'
+      and ('${inputs.pais}' = 'ALL' or f.country_code = '${inputs.pais}')
 ),
 agg as (
     select

@@ -16,6 +16,10 @@ contains so the model is understandable from the repo alone.
 - `DIM_CHANNEL` — `Channel`, `SubChannel`, `Type Channel` (Online/Offline).
 - `DIM_UNITS` — 4 measures: `Volumen Kg`, `Valor €`, `Unidades`, `Volumen L` (`KPI Flag`).
 - `DIM_SALES_TYPE`, `DIM_SOURCE`, `DIM_CATEGORY`.
+- `DIM_COUNTRY` — España (ES) / Portugal (PT); the country of each fact combo's origin
+  panel. Added by [`add_country_split.py`](add_country_split.py): ~70 % of market value
+  → ES, ~30 % → PT, deterministic per product×channel×sales-type×pack (never per
+  period/measure), stratified per manufacturer so every company trades in both countries.
 
 **Facts**
 - `FACT_TABLE` — ~127k rows at the grain
@@ -25,9 +29,13 @@ contains so the model is understandable from the repo alone.
   generated from the same month of the prior year (~3 % YoY drift + per-combo noise).
   **Four recent company-months exactly repeat their prior month on purpose** (Compañía 13
   @ 2026-07, 04 @ 2026-05, 01 @ 2026-02, 05 @ 2025-10) so the dashboards' orange
-  "no change" state is reachable with the MES window.
+  "no change" state is reachable with the MES window. Because the country assignment is
+  period-independent, these demo cases survive under the ES / PT / Ambos filters alike.
+  Carries a `Country ID` FK (see `DIM_COUNTRY`).
 - `FACT_BIRTH_RATE` — monthly context series (`Year`, `Month Short`, `KPI Value`,
-  `Period ID`); one row per calendar month, synthetic birth-rate values (~6–8). Joins the
+  `Period ID`, `Country ID`); one row per calendar month **and country** (ES = the
+  original series, PT derived from it with a lower level, shifted seasonality and seeded
+  noise), synthetic birth-rate values (~6–8). Joins the
   model **only** through `DIM_CALENDAR[Period ID]` (no other dimension). Covers the same
   range as the calendar (202201–202607) so every row resolves.
 
