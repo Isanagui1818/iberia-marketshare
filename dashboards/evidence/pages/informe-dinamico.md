@@ -44,6 +44,7 @@ select distinct metric from marketshare.fact_full order by 1
     <DropdownOption valueLabel="Producto"        value="product" />
     <DropdownOption valueLabel="Canal"           value="channel" />
     <DropdownOption valueLabel="Market"          value="market" />
+    <DropdownOption valueLabel="País"            value="country" />
 </Dropdown>
 
 <Dropdown name=dim2 title="Campo 2 (columnas/filas)" defaultValue="category">
@@ -55,7 +56,14 @@ select distinct metric from marketshare.fact_full order by 1
     <DropdownOption valueLabel="Marca"           value="brand" />
     <DropdownOption valueLabel="Canal"           value="channel" />
     <DropdownOption valueLabel="Market"          value="market" />
+    <DropdownOption valueLabel="País"            value="country" />
 </Dropdown>
+
+<ButtonGroup name=pais title="País">
+    <ButtonGroupItem valueLabel="🇪🇸🇵🇹 Ambos" value="ALL" defaultValue="ALL" />
+    <ButtonGroupItem valueLabel="🇪🇸 España" value="ES" />
+    <ButtonGroupItem valueLabel="🇵🇹 Portugal" value="PT" />
+</ButtonGroup>
 
 <ButtonGroup name=win title="Ventana de período">
     <ButtonGroupItem valueLabel="MES" value="MES" />
@@ -78,6 +86,7 @@ agg as (
     from marketshare.fact_full f
     cross join a
     where f.metric = '${inputs.metrica.value}'
+      and ('${inputs.pais}' = 'ALL' or f.country_code = '${inputs.pais}')
       and (
            ('${inputs.win}' = 'MES' and f.pidx = a.aidx)
         or ('${inputs.win}' = 'L4M' and f.pidx between a.aidx - 3  and a.aidx)

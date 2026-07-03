@@ -37,13 +37,21 @@ All are licensed market panels in reality → kept generic. Infra/schema names a
 The synthetic dataset (`dashboards/data/*.csv`, generated to mirror the Power BI model),
 covering **2022-01 → 2026-07** (55 monthly periods):
 - **FACT_TABLE** (~127k rows): `Period ID, Product ID, Channel ID, Sales Type ID,
-  KPI Flag ID, Category ID, Product Pack, KPI Value` — 4 KPI flags populated.
+  KPI Flag ID, Category ID, Country ID, Product Pack, KPI Value` — 4 KPI flags populated.
+- **DIM_COUNTRY** (ES=1 España, PT=2 Portugal): country split ~70 % ES / ~30 % PT **by
+  value**, assigned deterministically per product×channel×sales-type×pack combo (never per
+  period or measure) and stratified per manufacturer (all 19 companies trade in both).
+  "Ambos" therefore equals the pre-split model exactly, and the orange demo cases below
+  hold under ES / PT / Ambos alike. Regenerate with
+  `python data/synthetic/add_country_split.py` (idempotent; also updates the local
+  workbook).
 - **Orange demo cases**: four recent company-months are exact repeats of their prior
   month (all KPI flags), so the "no change" orange state is reachable with the MES
   window: Compañía 13 @ 2026-07, Compañía 04 @ 2026-05, Compañía 01 @ 2026-02,
   Compañía 05 @ 2025-10. Don't "fix" these as anomalies — they are intentional.
-- **FACT_BIRTH_RATE**: `Year, Month Short, KPI Value, Period ID` — context series, joined
-  only via `DIM_CALENDAR[Period ID]`.
+- **FACT_BIRTH_RATE**: `Year, Month Short, KPI Value, Period ID, Country ID` — context
+  series per country (ES = original, PT = derived), joined via `DIM_CALENDAR[Period ID]`
+  and `DIM_COUNTRY`.
 - **DIM_PROD** (120, 19 companies, focal = `Compañía SN`): Product, Brand, Sub Brand,
   Manufacturer, Business Area/Sub Area, Category/Sub Category, Market, Format, Etapas,
   Conversor LKG, CUnits…
@@ -66,6 +74,12 @@ use the menu navy `#002060`; the accent `#1467BC` remains only in chart palettes
 card titles.
 Run: `cd dashboards/streamlit && pip install -r requirements.txt && python -m streamlit run app.py`.
 - **Deep links**: `?page=<nav name>` (e.g. `?page=Vista%20General`) opens that page directly.
+- **Country filter**: first control of the filter bar, a `st.segmented_control` with flag
+  labels (`core.PAISES`: 🇪🇸🇵🇹 = None/ambos · 🇪🇸 = ES · 🇵🇹 = PT — on Windows the flag
+  emojis render as the letters ES/PT). It feeds `apply_filters(..., pais=)`, so it filters
+  numerator AND denominator: share with a country selected = share within that national
+  market. Birth Rate plots one series per country (both when "Ambos"). "País" is also a
+  breakdown field in `core.FIELDS`.
 - **Period selection**: Año + Mes are **multi-select** (with a "Todos" option), defaulting to
   the latest period. `core.resolve(years, months, tipo)` returns `(cur, prev, has_prior, multi)`:
   a single (year, month) keeps the MES/L4M/YTD/TAM window model (compare vs the preceding
@@ -85,6 +99,12 @@ Same 8-page report in BI-as-code (SQL + Markdown). Built, run and verified local
 SvelteKit scaffolding (`package.json`, etc.) is committed (`npm install && npm run sources &&
 npm run dev`). Period = Año + Mes `ButtonGroup`s; the window type is a third `ButtonGroup`;
 measures + period windows are computed **in the page queries** (a `pidx` month index).
+Every data page has a **country `ButtonGroup`** (`name=pais`, values ALL/ES/PT, flags in
+the labels); each query filters with
+`and ('${inputs.pais}' = 'ALL' or f.country_code = '${inputs.pais}')` — remember to add it
+to BOTH numerator and denominator CTEs of any new query. `fact_full` exposes
+`country_code`/`country` (from DIM_COUNTRY); "País" (`country`) is also an option in the
+field-selector dropdowns.
 - **Number formatting is done in SQL** (DuckDB has no locale `format`): European/Spanish
   style (`1.234.567`, `19,6 %`) via `printf` + `replace`; adaptive scale `es_escala`
   (mill./mil/units) and adaptive-decimals BPS `es_sig` likewise. Tables expose `*_fmt`
@@ -155,4 +175,6 @@ limited by the chart component.
   `dashboards/data/` are committed (synthetic → safe) so the apps deploy self-contained.
   Exception: `flat_fact_for_looker.csv` is derived data (~15 MB) and is NOT committed —
   regenerate it with `python dashboards/looker-studio/make_flat_fact.py`.
-- When the dataset changes, re-export the CSVs and keep `sql/04_gold_star_schema` in sync.
+- When the dataset changes, re-export the CSVs, re-run
+  `data/synthetic/add_country_split.py` (restores the country split) and
+  `dashboards/looker-studio/make_flat_fact.py`, and keep `sql/04_gold_star_schema` in sync.

@@ -5,6 +5,11 @@ to CSV, so the dashboards are self-contained and deployable. **All synthetic/ano
 safe to commit (unlike the source workbook, these are tracked on purpose).
 
 - `DIM_*.csv`, `FACT_TABLE.csv`, `FACT_BIRTH_RATE.csv` — the model tables (one per file).
+- **Country split**: `DIM_COUNTRY.csv` (🇪🇸 España / 🇵🇹 Portugal) + a `Country ID` FK on
+  both facts. Spain holds ~70 % of the market value and Portugal ~30 %; the assignment is
+  deterministic per product×channel×sales-type×pack combo (never per period/measure), so
+  the "Ambos" view equals the pre-split model exactly. Generated/refreshed with
+  `python ../../data/synthetic/add_country_split.py`.
 - `flat_fact_for_looker.csv` — the fact denormalized into one wide table (for Looker Studio,
   which prefers a single source). **Not committed** (~15 MB of derived data): generate it
   locally with `python ../looker-studio/make_flat_fact.py` whenever you need it.

@@ -38,6 +38,7 @@ the wide style is simpler for panels with a fixed, small set of measures.
 | `DIM_UNITS`      | `KPI_FLG_COD` | Measure catalogue: Volume (Kg), Volume (L), Value (EUR), Units. |
 | `DIM_SOURCE`     | `SRC_COD` | Which panel a fact row came from. |
 | `DIM_GEOGRAPHY`  | `GEO_COD` | SHA-256 of the geography label; only for geo-aware panels (e.g. PT `PANEL_B`). |
+| `DIM_COUNTRY`    | `CTY_COD` | Market of the origin panel (**ES** / **PT**). Implicit in the per-panel pipelines; materialized in the consumption star so the BI layer can filter by country. |
 
 ### Surrogate keys & the `99` fallback
 
@@ -58,6 +59,7 @@ erDiagram
     DIM_UNITS      ||--o{ FACT_SALES : "KPI_FLG_COD"
     DIM_SOURCE     ||--o{ FACT_SALES : "SRC_COD"
     DIM_GEOGRAPHY  ||--o{ FACT_SALES : "GEO_COD"
+    DIM_COUNTRY    ||--o{ FACT_SALES : "CTY_COD"
 
     FACT_SALES {
         number PER_DSC      "FK calendar (YYYYMM)"
@@ -67,6 +69,7 @@ erDiagram
         int    KPI_FLG_COD  "FK units / measure"
         int    SRC_COD      "FK source"
         string GEO_COD      "FK geography (optional)"
+        int    CTY_COD      "FK country (panel market)"
         number KPI_VAL      "measure value"
         timestamp LOA_DAT   "load timestamp (incremental key)"
     }

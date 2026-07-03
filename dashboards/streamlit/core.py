@@ -22,8 +22,10 @@ def load():
             .merge(t["DIM_CHANNEL"], on="Channel ID", how="left")
             .merge(t["DIM_SALES_TYPE"], on="Sales Type ID", how="left")
             .merge(t["DIM_UNITS"], on="KPI Flag ID", how="left")
+            .merge(t["DIM_COUNTRY"], on="Country ID", how="left")
             .merge(t["DIM_CALENDAR"][["Period ID", "Year", "Month Number"]], on="Period ID", how="left"))
-    return fact, t["DIM_CALENDAR"], t["FACT_BIRTH_RATE"]
+    birth = t["FACT_BIRTH_RATE"].merge(t["DIM_COUNTRY"], on="Country ID", how="left")
+    return fact, t["DIM_CALENDAR"], birth
 
 
 FACT, CAL, BIRTH = load()
@@ -37,7 +39,13 @@ METRICS = ["Valor €", "Volumen Kg", "Unidades", "Volumen L"]
 FIELDS = {"Área de Negocio": "Business Area", "Compañía": "Manufacturer", "Categoría": "Category",
           "SubCategoría": "Sub Category", "Entorno": "Type Channel", "Canal": "Channel",
           "SubCanal": "SubChannel", "Marca": "Brand", "Sub Marca": "Sub Brand",
-          "Producto": "Product", "Formato": "Format", "Market": "Market", "Etapa": "Etapas"}
+          "Producto": "Product", "Formato": "Format", "Market": "Market", "Etapa": "Etapas",
+          "País": "Country Name"}
+# filtro de país: botón-bandera -> Country Code (None = ambos países). Etiquetas cortas
+# para que el control quepa en la barra de filtros (en Windows los emojis de bandera se
+# renderizan como las letras ES/PT, que siguen siendo legibles).
+PAISES = {"🇪🇸🇵🇹": None, "🇪🇸": "ES", "🇵🇹": "PT"}
+PAIS_NOMBRE = {None: "Ambos", "ES": "España", "PT": "Portugal"}
 
 
 # --------------------------------------------------------------------------- #
@@ -96,9 +104,12 @@ def ventas(df, periods):
     return float(df.loc[df["Period ID"].isin(periods), "KPI Value"].sum())
 
 
-def apply_filters(metric, area=None, cat=None, entorno=None, canal=None):
-    """df de mercado (sin filtro de compañía)."""
+def apply_filters(metric, area=None, cat=None, entorno=None, canal=None, pais=None):
+    """df de mercado (sin filtro de compañía). `pais` = Country Code ('ES'/'PT') o None
+    (ambos). Se aplica también al denominador del Market Share: la cuota con un país
+    seleccionado es la cuota DENTRO de ese mercado nacional."""
     d = FACT[FACT["KPI Flag"] == metric]
+    if pais:    d = d[d["Country Code"] == pais]
     if area:    d = d[d["Business Area"].isin(area)]
     if cat:     d = d[d["Category"].isin(cat)]
     if entorno: d = d[d["Type Channel"].isin(entorno)]

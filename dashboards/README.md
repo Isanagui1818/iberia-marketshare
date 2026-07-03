@@ -2,7 +2,9 @@
 > _Streamlit and Evidence are both operational and published. Looker Studio is still
 > pending development._
 
-Each dashboard reimplements the Power BI report on the synthetic dataset. Once a dashboard
+Each dashboard reimplements the Power BI report on the synthetic dataset — including
+the **country dimension** (ES ~70 % / PT ~30 % of market value), exposed in Streamlit and
+Evidence as a flag filter (🇪🇸 / 🇵🇹 / Ambos) on every page. Once a dashboard
 is operational it is also **published online and can be consulted directly — no setup
 required:**
 

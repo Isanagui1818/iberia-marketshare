@@ -82,9 +82,13 @@ def filtros(solo_fecha=False):
       anterior(es). El flag 'multi' indica el modo; las páginas usan C.resolve()."""
     years = sorted(C.CAL["Year"].unique())
     ly, lm = C.LAST_PERIOD // 100, C.LAST_PERIOD % 100
-    c = st.columns(8)
-    anio_raw = c[0].multiselect("Año", ["Todos"] + years, default=[ly], key="f_anio")
-    mes_raw = c[1].multiselect("Mes", ["Todos"] + C.MESES, default=[C.MESES[lm - 1]], key="f_mes")
+    c = st.columns([1.35, 1, 1, 1, 1, 1, 1, 1, 1])
+    with c[0]:
+        pais_lbl = st.segmented_control("País", list(C.PAISES), default=list(C.PAISES)[0],
+                                        key="f_pais", help="🇪🇸🇵🇹 Ambos · 🇪🇸 España · 🇵🇹 Portugal")
+    pais = C.PAISES.get(pais_lbl)   # deseleccionado -> None -> ambos
+    anio_raw = c[1].multiselect("Año", ["Todos"] + years, default=[ly], key="f_anio")
+    mes_raw = c[2].multiselect("Mes", ["Todos"] + C.MESES, default=[C.MESES[lm - 1]], key="f_mes")
     sel_years = years if "Todos" in anio_raw else [y for y in anio_raw if y != "Todos"]
     sel_mes = C.MESES if "Todos" in mes_raw else [m for m in mes_raw if m != "Todos"]
     if not sel_years:
@@ -95,18 +99,18 @@ def filtros(solo_fecha=False):
     multi = len(sel_years) > 1 or len(sel_months) > 1
     sel_periods = sorted(p for y in sel_years for m in sel_months if (p := y * 100 + m) in C.PERIODS)
     anchor = max(sel_periods) if sel_periods else C.LAST_PERIOD
-    base = dict(years=sel_years, months=sel_months, multi=multi, anchor=anchor)
+    base = dict(years=sel_years, months=sel_months, multi=multi, anchor=anchor, pais=pais)
     if solo_fecha:
         base.update(metric="Valor €", company=None, area=[], cat=[], ent=[], canal=[])
         return base
-    metric = c[2].selectbox("Métrica", C.METRICS, key="f_metric")
-    company = c[3].selectbox("Compañía", C.COMPANIES,
+    metric = c[3].selectbox("Métrica", C.METRICS, key="f_metric")
+    company = c[4].selectbox("Compañía", C.COMPANIES,
                              index=C.COMPANIES.index("Compañía SN") if "Compañía SN" in C.COMPANIES else 0,
                              key="f_comp")
-    area = c[4].multiselect("Área de Negocio", sorted(C.FACT["Business Area"].dropna().unique()), key="f_area")
-    cat = c[5].multiselect("Categoría", sorted(C.FACT["Category"].dropna().unique()), key="f_cat")
-    ent = c[6].multiselect("Entorno", sorted(C.FACT["Type Channel"].dropna().unique()), key="f_ent")
-    canal = c[7].multiselect("Canal", sorted(C.FACT["Channel"].dropna().unique()), key="f_canal")
+    area = c[5].multiselect("Área de Negocio", sorted(C.FACT["Business Area"].dropna().unique()), key="f_area")
+    cat = c[6].multiselect("Categoría", sorted(C.FACT["Category"].dropna().unique()), key="f_cat")
+    ent = c[7].multiselect("Entorno", sorted(C.FACT["Type Channel"].dropna().unique()), key="f_ent")
+    canal = c[8].multiselect("Canal", sorted(C.FACT["Channel"].dropna().unique()), key="f_canal")
     base.update(metric=metric, company=company, area=area, cat=cat, ent=ent, canal=canal)
     return base
 
@@ -174,7 +178,7 @@ Personal Care, Household. **Métricas:** Volumen Kg · Valor € · Unidades · 
 def page_vista():
     topnav(); header("Descripción General")
     f = filtros()
-    mkt = C.apply_filters(f["metric"], f["area"], f["cat"], f["ent"], f["canal"])
+    mkt = C.apply_filters(f["metric"], f["area"], f["cat"], f["ent"], f["canal"], f["pais"])
     comp = mkt[mkt["Manufacturer"] == f["company"]]
     a = f["anchor"]
     multi = f["multi"]
@@ -363,7 +367,7 @@ def _selector_campo_kpi(kpi_opts):
 def page_performance():
     topnav(); header("Análisis profundo del rendimiento")
     f = filtros()
-    mkt = C.apply_filters(f["metric"], f["area"], f["cat"], f["ent"], f["canal"])
+    mkt = C.apply_filters(f["metric"], f["area"], f["cat"], f["ent"], f["canal"], f["pais"])
     c1, c2 = st.columns(2)
     campo = c1.selectbox("Selector de Campo", list(C.FIELDS.keys()), key="perf_campo")
     col = C.FIELDS[campo]
@@ -393,7 +397,7 @@ def page_performance():
 def page_evolucion():
     topnav(); header("Evolución de la categoría")
     f = filtros()
-    mkt = C.apply_filters(f["metric"], f["area"], f["cat"], f["ent"], f["canal"])
+    mkt = C.apply_filters(f["metric"], f["area"], f["cat"], f["ent"], f["canal"], f["pais"])
     col, kpisel = _selector_campo_kpi(["Ventas", "Market Share"])
     modo = st.radio("Tipo de gráfico", ["Líneas", "Barras"], horizontal=True, key="ev_modo")
     campo = [k for k, v in C.FIELDS.items() if v == col][0]
@@ -444,7 +448,7 @@ def page_segmento():
         st.caption("Selección múltiple: comparando con el mismo período del año anterior.")
         tipo = "Sel."
         cur, prev, has_prior, _ = C.resolve(f["years"], f["months"], "MES")
-    mkt = C.apply_filters(f["metric"], f["area"], f["cat"], f["ent"], f["canal"])
+    mkt = C.apply_filters(f["metric"], f["area"], f["cat"], f["ent"], f["canal"], f["pais"])
     prods = sorted(mkt["Category"].dropna().unique())
     defaults = prods[:4]
     sel = st.multiselect("Selecciona hasta 4 categorías/productos", prods, default=defaults,
@@ -479,21 +483,28 @@ def page_segmento():
 
 def page_birth():
     topnav(); header("Birth Rate")
-    filtros(solo_fecha=True)
-    b = C.BIRTH.sort_values("Period ID")
-    labels = [f"{p//100}-{p%100:02d}" for p in b["Period ID"]]
-    fig = go.Figure(go.Scatter(x=labels, y=b["KPI Value"], mode="lines+markers",
-                               line_color=C.GREEN, fill="tozeroy",
-                               fillcolor="rgba(46,158,91,.15)"))
+    f = filtros(solo_fecha=True)
+    # una serie por país; con "Ambos" se dibujan las dos (España y Portugal)
+    sel = [f["pais"]] if f["pais"] else ["ES", "PT"]
+    estilos = {"ES": (C.GREEN, "rgba(46,158,91,.15)"), "PT": (C.ACCENT, "rgba(20,103,188,.12)")}
+    fig = go.Figure()
+    for code in sel:
+        b = C.BIRTH[C.BIRTH["Country Code"] == code].sort_values("Period ID")
+        labels = [f"{p//100}-{p%100:02d}" for p in b["Period ID"]]
+        linea, relleno = estilos[code]
+        fig.add_scatter(x=labels, y=b["KPI Value"], mode="lines+markers",
+                        name=str(b["Country Name"].iloc[0]), line_color=linea,
+                        fill="tozeroy", fillcolor=relleno)
     fig.update_layout(height=330, margin=dict(l=10, r=10, t=10, b=10),
-                      yaxis_title="Tasa de natalidad (‰)", separators=",.")
+                      yaxis_title="Tasa de natalidad (‰)", separators=",.",
+                      showlegend=len(sel) > 1, legend=dict(orientation="h", y=-.15))
     st.plotly_chart(fig, width="stretch")
 
 
 def page_dinamico():
     topnav(); header("Informe Dinámico — construye y exporta")
     f = filtros()
-    mkt = C.apply_filters(f["metric"], f["area"], f["cat"], f["ent"], f["canal"])
+    mkt = C.apply_filters(f["metric"], f["area"], f["cat"], f["ent"], f["canal"], f["pais"])
     c1, c2 = st.columns(2)
     dims = c1.multiselect("Campos (filas)", list(C.FIELDS.keys()), default=["Compañía", "Categoría"])
     if not f["multi"]:

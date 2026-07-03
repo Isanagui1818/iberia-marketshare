@@ -24,7 +24,14 @@ select distinct metric from marketshare.fact_full order by 1
     <DropdownOption valueLabel="Producto"        value="product" />
     <DropdownOption valueLabel="Formato"         value="format" />
     <DropdownOption valueLabel="Market"          value="market" />
+    <DropdownOption valueLabel="País"            value="country" />
 </Dropdown>
+
+<ButtonGroup name=pais title="País">
+    <ButtonGroupItem valueLabel="🇪🇸🇵🇹 Ambos" value="ALL" defaultValue="ALL" />
+    <ButtonGroupItem valueLabel="🇪🇸 España" value="ES" />
+    <ButtonGroupItem valueLabel="🇵🇹 Portugal" value="PT" />
+</ButtonGroup>
 
 <ButtonGroup name=kpi title="KPI">
     <ButtonGroupItem valueLabel="Ventas"       value="ventas" defaultValue="ventas" />
@@ -36,6 +43,7 @@ with ev_top as (
     select ${inputs.campo.value} as dimension, sum(value) as tot
     from marketshare.fact_full
     where metric = '${inputs.metrica.value}' and ${inputs.campo.value} is not null
+      and ('${inputs.pais}' = 'ALL' or country_code = '${inputs.pais}')
     group by 1
     order by tot desc
     limit 6
@@ -44,6 +52,7 @@ mkt as (
     select period_id, sum(value) as market
     from marketshare.fact_full
     where metric = '${inputs.metrica.value}'
+      and ('${inputs.pais}' = 'ALL' or country_code = '${inputs.pais}')
     group by 1
 )
 select
@@ -57,6 +66,7 @@ select
 from marketshare.fact_full f
 join mkt m on f.period_id = m.period_id
 where f.metric = '${inputs.metrica.value}'
+  and ('${inputs.pais}' = 'ALL' or f.country_code = '${inputs.pais}')
   and f.${inputs.campo.value} in (select dimension from ev_top)
 group by 1, 2, 3
 order by 1
