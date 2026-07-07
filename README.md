@@ -80,9 +80,9 @@ market. Two are already published to a free public link:
 
 ### Screenshots
 
-**Streamlit — Vista General** (KPIs, increment vs prior period, market Top 7 with the
-4-state comparison colours: green ▲ up · red ▼ down · orange – no change · gray ○ no
-prior period):
+**Streamlit — Vista General** (country flag filter, KPIs, increment vs prior period,
+market Top 7 with the 4-state comparison colours: green ▲ up · red ▼ down · orange – no
+change · gray ○ no prior period):
 
 ![Streamlit — Vista General](docs/img/streamlit-vista-general.png)
 
