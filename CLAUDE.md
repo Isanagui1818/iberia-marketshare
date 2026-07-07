@@ -74,11 +74,13 @@ use the menu navy `#002060`; the accent `#1467BC` remains only in chart palettes
 card titles.
 Run: `cd dashboards/streamlit && pip install -r requirements.txt && python -m streamlit run app.py`.
 - **Deep links**: `?page=<nav name>` (e.g. `?page=Vista%20General`) opens that page directly.
-- **Country filter**: first control of the filter bar, a `st.segmented_control` whose
-  labels are **mini-flag PNGs** (`streamlit/assets/flags/{es,pt}.png`, public domain from
-  flagcdn) embedded as markdown data-URIs by `core._flag` (`core.PAISES`; ES+PT = None =
-  ambos; alt text ES/PT if images fail). Flag emojis were rejected (don't render on
-  Windows) and plain PNGs work everywhere. It feeds `apply_filters(..., pais=)`, so it filters
+- **Country filter**: a `st.segmented_control` on **its own row above** the 8-column
+  filter bar (do NOT embed it as a 9th column: the control wraps onto two lines at
+  ~1440 px viewports). Its labels are **mini-flag PNGs** (`streamlit/assets/flags/
+  {es,pt}.png`, public domain from flagcdn) embedded as markdown data-URIs by
+  `core._flag` (`core.PAISES`; ES+PT = None = ambos; alt text ES/PT if images fail).
+  Flag emojis were rejected (don't render on Windows) and plain PNGs work everywhere.
+  It feeds `apply_filters(..., pais=)`, so it filters
   numerator AND denominator: share with a country selected = share within that national
   market. Birth Rate plots one series per country (both when "Ambos"). "País" is also a
   breakdown field in `core.FIELDS`.
