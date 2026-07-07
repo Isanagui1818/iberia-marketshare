@@ -5,15 +5,22 @@
 *.sql  text eol=lf
 *.md   text eol=lf
 
-# Binary files - ignore completely from stats
-*.pbix linguist-ignored
-*.xlsx linguist-ignored
+# Keep derived/binary artifacts out of the language stats.
+# NOTE: "linguist-ignored" does not exist — the valid attributes are
+# linguist-vendored / linguist-generated / linguist-documentation / linguist-detectable.
+*.pbix linguist-generated=true
+*.xlsx linguist-generated=true
 *.csv linguist-generated=true
-*.pbit linguist-ignored
+*.pbit linguist-generated=true
 
-# Exclude BI artifacts from language detection (the Tabular Editor .csx would
-# misreport as C#). dashboards/ IS counted: its Python/SQL are first-class code here.
-powerbi/** linguist-ignored
+# Exclude BI artifacts from the language stats: the Tabular Editor .csx would
+# misreport as C#, and powerbi/ documents the PBI model rather than app code.
+# dashboards/ IS counted: its Python/SQL are first-class code here.
+powerbi/** linguist-documentation
+*.csx linguist-detectable=false
+
+# The Evidence custom component is a tiny UI shim, not a project language
+*.svelte linguist-detectable=false
 
 # Explicitly mark your actual languages
 *.sql linguist-detectable=true
