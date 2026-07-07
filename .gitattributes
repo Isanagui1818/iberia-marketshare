@@ -6,7 +6,6 @@
 *.md   text eol=lf
 
 # Keep derived/binary artifacts out of the language stats.
-# NOTE: "linguist-ignored" does not exist — the valid attributes are
 # linguist-vendored / linguist-generated / linguist-documentation / linguist-detectable.
 *.pbix linguist-generated=true
 *.xlsx linguist-generated=true
