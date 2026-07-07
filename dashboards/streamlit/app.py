@@ -82,13 +82,14 @@ def filtros(solo_fecha=False):
       anterior(es). El flag 'multi' indica el modo; las páginas usan C.resolve()."""
     years = sorted(C.CAL["Year"].unique())
     ly, lm = C.LAST_PERIOD // 100, C.LAST_PERIOD % 100
-    c = st.columns([1.35, 1, 1, 1, 1, 1, 1, 1, 1])
-    with c[0]:
-        pais_lbl = st.segmented_control("País", list(C.PAISES), default=list(C.PAISES)[0],
-                                        key="f_pais", help="ES-PT Ambos · ES España · PT Portugal")
+    # el selector de país va en su propia fila: dentro de la barra de 8 columnas el
+    # control se partía en dos líneas en pantallas de ~1440 px
+    pais_lbl = st.segmented_control("País", list(C.PAISES), default=list(C.PAISES)[0],
+                                    key="f_pais", help="Ambos · España · Portugal")
     pais = C.PAISES.get(pais_lbl)   # deseleccionado -> None -> ambos
-    anio_raw = c[1].multiselect("Año", ["Todos"] + years, default=[ly], key="f_anio")
-    mes_raw = c[2].multiselect("Mes", ["Todos"] + C.MESES, default=[C.MESES[lm - 1]], key="f_mes")
+    c = st.columns(8)
+    anio_raw = c[0].multiselect("Año", ["Todos"] + years, default=[ly], key="f_anio")
+    mes_raw = c[1].multiselect("Mes", ["Todos"] + C.MESES, default=[C.MESES[lm - 1]], key="f_mes")
     sel_years = years if "Todos" in anio_raw else [y for y in anio_raw if y != "Todos"]
     sel_mes = C.MESES if "Todos" in mes_raw else [m for m in mes_raw if m != "Todos"]
     if not sel_years:
@@ -103,14 +104,14 @@ def filtros(solo_fecha=False):
     if solo_fecha:
         base.update(metric="Valor €", company=None, area=[], cat=[], ent=[], canal=[])
         return base
-    metric = c[3].selectbox("Métrica", C.METRICS, key="f_metric")
-    company = c[4].selectbox("Compañía", C.COMPANIES,
+    metric = c[2].selectbox("Métrica", C.METRICS, key="f_metric")
+    company = c[3].selectbox("Compañía", C.COMPANIES,
                              index=C.COMPANIES.index("Compañía SN") if "Compañía SN" in C.COMPANIES else 0,
                              key="f_comp")
-    area = c[5].multiselect("Área de Negocio", sorted(C.FACT["Business Area"].dropna().unique()), key="f_area")
-    cat = c[6].multiselect("Categoría", sorted(C.FACT["Category"].dropna().unique()), key="f_cat")
-    ent = c[7].multiselect("Entorno", sorted(C.FACT["Type Channel"].dropna().unique()), key="f_ent")
-    canal = c[8].multiselect("Canal", sorted(C.FACT["Channel"].dropna().unique()), key="f_canal")
+    area = c[4].multiselect("Área de Negocio", sorted(C.FACT["Business Area"].dropna().unique()), key="f_area")
+    cat = c[5].multiselect("Categoría", sorted(C.FACT["Category"].dropna().unique()), key="f_cat")
+    ent = c[6].multiselect("Entorno", sorted(C.FACT["Type Channel"].dropna().unique()), key="f_ent")
+    canal = c[7].multiselect("Canal", sorted(C.FACT["Channel"].dropna().unique()), key="f_canal")
     base.update(metric=metric, company=company, area=area, cat=cat, ent=ent, canal=canal)
     return base
 
