@@ -128,5 +128,5 @@ The Power BI model is a star over the Gold marts plus the conformed dimensions, 
 disconnected **parameter tables** (field/measure/period pickers) driving dynamic measure and
 axis selection in the report. The synthetic dataset used to reproduce the dashboards mirrors
 this exact model (`DIM_*` + `FACT_TABLE` + parameter helper tables); the anonymized report
-built on it is [`powerbi/powerbi_anonimizado.pbix`](../powerbi/powerbi_anonimizado.pbix),
+built on it is [`dashboards/powerbi/powerbi_anonimizado.pbix`](../dashboards/powerbi/powerbi_anonimizado.pbix),
 which reads the star schema from the CSVs in `dashboards/data/`.

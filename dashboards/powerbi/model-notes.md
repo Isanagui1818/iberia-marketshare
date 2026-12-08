@@ -10,7 +10,7 @@ Open it with Power BI Desktop — no setup needed.
   Dinámico, plus the L4M / L3M help tooltips. Same visuals, bookmarks (filter panels),
   slicers and cross-filter interactions as the original; every name, logo and value of the
   real project was replaced by the synthetic ones.
-- **Data source**: the committed CSVs in [`../dashboards/data/`](../dashboards/data/), read
+- **Data source**: the committed CSVs in [`../data/`](../data/), read
   over HTTPS from the public GitHub repo. The path is the Power Query parameter
   **`RutaDatos`** (*Transformar datos → Administrar parámetros*); point it to any other copy
   of the CSV folder (e.g. a fork) if needed. The data is already embedded, so the report
@@ -103,4 +103,4 @@ See [`dax/README.md`](dax/README.md) for the dependency order and a bulk-import 
 KPI cards and a trend over `DIM_CALENDAR`, a ranking bar on the `ParameterField` axis with
 the `ParameterMarket Período` measure parameter, slicers for `_AuxPeriod`, the "Métrica"
 field (Volumen Kg / Valor € / Unidades / Volumen L) and Channel. Export key views to
-`powerbi/screenshots/` for the README.
+`dashboards/powerbi/screenshots/` for the README.

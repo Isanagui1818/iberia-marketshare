@@ -43,7 +43,7 @@ switch), and **%Crecimiento**. Breakdowns are swapped live with `ParameterField`
   measures must live in a table called `Measure` for those references to resolve.
 - The synthetic dimensions were extended (`DIM_PROD`: Manufacturer, Sub Category, Sub Brand,
   Product, Market · `DIM_CHANNEL`: Channel, SubChannel, Type Channel · `DIM_UNITS`: KPI Flag)
-  so this DAX runs **unchanged**. See `../../data/synthetic/README.md`.
+  so this DAX runs **unchanged**. See `../../../data/synthetic/README.md`.
 
 ## Fast path — create everything in one shot (recommended)
 

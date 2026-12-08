@@ -56,7 +56,7 @@ python -m streamlit run app.py        # opens http://localhost:8501
 
 > Reads `../data/*.csv`. The dataset now has ~19 anonymized companies (`Compañía SN` is the
 > focal one) so the "Top 7" makes sense. The Power BI report
-> ([`../../powerbi/powerbi_anonimizado.pbix`](../../powerbi/powerbi_anonimizado.pbix)) reads
+> ([`../powerbi/powerbi_anonimizado.pbix`](../powerbi/powerbi_anonimizado.pbix)) reads
 > these same CSVs, so both always show the same data.
 
 ## Fidelity note

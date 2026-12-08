@@ -17,9 +17,9 @@ sql/                     Snowflake medallion DWH (Bronze STG -> Silver DWH/TRA -
   03_gold_dmt/   pt|es   data marts
   04_gold_star_schema/   build of the BI consumption star schema (matches dashboards/data)
   99_shared/             conformed dims (calendar, units)
-powerbi/                 powerbi_anonimizado.pbix (the report) + model as DAX + notes
   dax/                   01 _AuxPeriod · 02 field parameters · 03 the 87 measures + bulk .csx
-dashboards/              BI layer on the synthetic data — 3 comparable builds
+dashboards/              BI layer on the synthetic data — Power BI + 3 comparable builds
+  powerbi/               powerbi_anonimizado.pbix (the report) + model as DAX + notes
   data/                  star schema exported to CSV (synthetic, committed)
   streamlit/             Python app (Market Data SN) — built & tested
   evidence/              BI-as-code (SQL + Markdown)
@@ -63,8 +63,8 @@ covering **2022-01 → 2026-07** (55 monthly periods):
 Dynamic period framework: `_AuxPeriod` selector (MES/L4M/YTD/TAM) drives `...Período Switch`
 measures with `-1`/`LY` variants. Market Share = share within `Manufacturer`; BPS = share
 delta ×10 000; %Peso = weight vs the field-parameter total. 87 measures + 6 field parameters
-in `powerbi/dax/` (bulk-create with `tabular_editor_bulk.csx`).
-- **`powerbi/powerbi_anonimizado.pbix`** is committed (exception in `.gitignore`). Its Power
+in `dashboards/powerbi/dax/` (bulk-create with `tabular_editor_bulk.csx`).
+- **`dashboards/powerbi/powerbi_anonimizado.pbix`** is committed (exception in `.gitignore`). Its Power
   Query reads the CSVs from GitHub raw via the `RutaDatos` parameter + `LeerCsv` function —
   never point it at a local path (it would leak the machine's user folder into the repo).
 - **Period rules (client-defined, keep them)**: L3M and L4M compare with the 3/4 months

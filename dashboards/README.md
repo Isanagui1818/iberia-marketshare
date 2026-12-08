@@ -3,7 +3,7 @@
 > pending development._
 
 Each dashboard reimplements the Power BI report
-([`../powerbi/powerbi_anonimizado.pbix`](../powerbi/powerbi_anonimizado.pbix)) on the
+([`powerbi/powerbi_anonimizado.pbix`](powerbi/powerbi_anonimizado.pbix)) on the
 same synthetic dataset, with the same period comparisons (MES vs previous month and vs
 same month last year, L3M/L4M vs the previous 3/4 months, YTD vs prior-year YTD, TAM vs
 the previous 12 months) — with "both flags" selected, their figures match the Power BI

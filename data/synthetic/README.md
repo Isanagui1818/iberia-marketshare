@@ -1,10 +1,10 @@
 # Synthetic dataset
 
-The dashboards in `powerbi/` are reproduced on a **fully synthetic, anonymized** dataset.
+The dashboards in `dashboards/` are reproduced on a **fully synthetic, anonymized** dataset.
 The workbook itself (`marketshare_synthetic.xlsx`) is **kept locally only** — it is
 `.gitignore`d so no binary/embedded data is committed. Its tables are exported to the
 committed CSVs in [`../../dashboards/data/`](../../dashboards/data/), which is what the
-Power BI report (`powerbi/powerbi_anonimizado.pbix`) and the apps actually read — the
+Power BI report (`dashboards/powerbi/powerbi_anonimizado.pbix`) and the apps actually read — the
 workbook is not needed to open or refresh any of them. This file documents what it
 contains so the model is understandable from the repo alone.
 
@@ -43,11 +43,11 @@ contains so the model is understandable from the repo alone.
   range as the calendar (202201–202607) so every row resolves.
 
 > The dimensions were extended (Manufacturer, Sub Category/Brand, Market, channel
-> hierarchy, KPI Flag label) so the original DAX in `../../powerbi/dax/` runs unchanged.
+> hierarchy, KPI Flag label) so the original DAX in `../../dashboards/powerbi/dax/` runs unchanged.
 
 The workbook is **data only**. Selection/helper tables, field parameters and measures are
 **not** here — they belong in the model as DAX and live in
-[`../../powerbi/dax/`](../../powerbi/dax/). (Field parameters and calculated tables are DAX
+[`../../dashboards/powerbi/dax/`](../../dashboards/powerbi/dax/). (Field parameters and calculated tables are DAX
 artifacts, not ingested data, so keeping them out of the spreadsheet keeps the dataset clean.)
 
 All values are generated; brands (`BrandA…E`, `Private Label`), products (`Product_001…`)
