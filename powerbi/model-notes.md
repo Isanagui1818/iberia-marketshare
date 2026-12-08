@@ -15,7 +15,13 @@ Open it with Power BI Desktop — no setup needed.
   **`RutaDatos`** (*Transformar datos → Administrar parámetros*); point it to any other copy
   of the CSV folder (e.g. a fork) if needed. The data is already embedded, so the report
   opens offline; **Inicio → Actualizar** reloads it. If Power BI asks for credentials for
-  `raw.githubusercontent.com`, choose **Anónimo**.
+  `raw.githubusercontent.com`, choose **Anónimo**. If it asks for **privacy levels**, give
+  every `https://raw.githubusercontent.com/` row the **same** level (**Público** fits: the
+  CSVs are public; **Privado** also works). These settings are stored on each user's
+  machine, not in the `.pbix`.
+- **Period selectors** list the windows from shortest to longest — MES · L4M (L3M) · YTD ·
+  TAM — via the hidden `_AuxPeriod[Period Order]` sort column. `Selected Period ID`
+  (TAM = 1 … MES = 4) is unchanged and still drives the `... Switch` measures.
 - **Country**: the report shows the Iberian total (ES + PT). `FACT_TABLE[Country ID]` is
   loaded but there is no `DIM_COUNTRY` filter, unlike the Streamlit/Evidence apps, where
   "both flags" gives exactly the Power BI figures.
@@ -26,7 +32,7 @@ Open it with Power BI Desktop — no setup needed.
 
 | Window | Compared with |
 |---|---|
-| **MES** | previous month (`Mes-1`) **and** same month last year (`Mes LY`). Vista General (period chart and company table) and Segmento de Mercado use **Mes LY**; the BPS card uses `BPS Mes` (vs `Mes-1`). |
+| **MES** | previous month (`Mes-1`) **and** same month last year (`Mes LY`). The Vista General **BPS card** (`BPS Mes`) compares with the **previous month**; the Vista General period chart and company table, and Segmento de Mercado, use **Mes LY**. |
 | **L3M** | the 3 months immediately before (e.g. Aug–Oct 2025 vs May–Jul 2025) |
 | **L4M** | the 4 months immediately before |
 | **YTD** | same YTD period of the previous year |

@@ -13,8 +13,10 @@ Table mt = Model.Tables.Contains("Measure") ? Model.Tables["Measure"]
 // 2) Period-type selector
 if(!Model.Tables.Contains("_AuxPeriod"))
     Model.AddCalculatedTable("_AuxPeriod",
-        @"DATATABLE(""Selected Period"", STRING, ""Selected Period ID"", INTEGER, ""Selected Period L3M"", STRING,
-        {{""MES"",4,""MES""},{""L4M"",3,""L3M""},{""YTD"",2,""YTD""},{""TAM"",1,""TAM""}})");
+        @"DATATABLE(""Selected Period"", STRING, ""Selected Period ID"", INTEGER, ""Selected Period L3M"", STRING, ""Period Order"", INTEGER,
+        {{""MES"",4,""MES"",1},{""L4M"",3,""L3M"",2},{""YTD"",2,""YTD"",3},{""TAM"",1,""TAM"",4}})");
+// After the next model refresh, sort the period labels MES, L4M, YTD, TAM:
+// _AuxPeriod[Selected Period] and [Selected Period L3M] -> Sort by column = [Period Order] (hidden).
 
 // 3) Measures
 if(!mt.Measures.Contains("Fecha Último Período Cargado - Sell In")) mt.AddMeasure("Fecha Último Período Cargado - Sell In", @"

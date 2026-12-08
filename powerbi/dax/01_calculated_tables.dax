@@ -5,7 +5,10 @@
 //   ID 2 = YTD              ID 1 = TAM (moving annual total)
 // The [Selected Period] text "MES" is also read by [Control de Visibilidad]
 // and [Período de Comparación]. [Selected Period L3M] is the same axis labelled
-// for the L3M Segmento de Mercado page (ID 3 = L3M). Paste via Modeling -> New table.
+// for the L3M Segmento de Mercado page (ID 3 = L3M). [Period Order] only sorts the
+// labels from the shortest window to the longest (MES, L4M, YTD, TAM): after pasting,
+// set Column tools -> Sort by column = Period Order on [Selected Period] and
+// [Selected Period L3M], and hide it. Paste via Modeling -> New table.
 // =============================================================================
 
 _AuxPeriod =
@@ -13,10 +16,11 @@ DATATABLE (
     "Selected Period",    STRING,
     "Selected Period ID", INTEGER,
     "Selected Period L3M", STRING,
+    "Period Order",       INTEGER,
     {
-        { "MES", 4, "MES" },
-        { "L4M", 3, "L3M" },
-        { "YTD", 2, "YTD" },
-        { "TAM", 1, "TAM" }
+        { "MES", 4, "MES", 1 },
+        { "L4M", 3, "L3M", 2 },
+        { "YTD", 2, "YTD", 3 },
+        { "TAM", 1, "TAM", 4 }
     }
 )
