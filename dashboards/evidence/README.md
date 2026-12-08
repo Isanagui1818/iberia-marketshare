@@ -55,6 +55,12 @@ npm run dev          # open http://localhost:3000
 - `sources/marketshare/birth_rate.sql` — the context series with readable labels.
 - The **period** is chosen with two `ButtonGroup`s (Año + Mes); the window type
   (MES / L4M / YTD / TAM) is a third `ButtonGroup`, defaulting to the most recent period.
+- **Period comparisons match the Power BI report**
+  ([`../../powerbi/powerbi_anonimizado.pbix`](../../powerbi/powerbi_anonimizado.pbix)):
+  L3M / L4M vs the 3 / 4 months immediately before, YTD vs prior-year YTD, TAM vs the
+  previous 12 months. MES is compared with the previous month in the KPIs and with the
+  **same month last year** in the Vista General company table / Top 7 (the report's
+  `... LY Switch` measures); Performance shows both (`Ventas -1` and `Ventas Mes LY`).
 - The **measures** (Market Share = company / market sales in the window, BPS = Δ share ×
   10 000, %Peso) are computed **in the page queries**, since Evidence inputs only resolve at
   query time (not in sources). The period windows use a continuous month index `pidx`.

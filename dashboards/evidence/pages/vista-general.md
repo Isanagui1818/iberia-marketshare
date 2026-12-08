@@ -201,7 +201,8 @@ with base as (
     select f.value, f.manufacturer,
         case
             when '${inputs.win}' = 'MES' and f.pidx = a.aidx                             then 'cur'
-            when '${inputs.win}' = 'MES' and f.pidx = a.aidx - 1                         then 'prev'
+            -- como la tabla del Power BI ('... LY Switch'): MES vs mismo mes del año anterior
+            when '${inputs.win}' = 'MES' and f.pidx = a.aidx - 12                        then 'prev'
             when '${inputs.win}' = 'L4M' and f.pidx between a.aidx - 3  and a.aidx        then 'cur'
             when '${inputs.win}' = 'L4M' and f.pidx between a.aidx - 7  and a.aidx - 4    then 'prev'
             when '${inputs.win}' = 'TAM' and f.pidx between a.aidx - 11 and a.aidx        then 'cur'
@@ -255,7 +256,8 @@ with base as (
     select f.value, f.manufacturer,
         case
             when '${inputs.win}' = 'MES' and f.pidx = a.aidx                             then 'cur'
-            when '${inputs.win}' = 'MES' and f.pidx = a.aidx - 1                         then 'prev'
+            -- como la tabla del Power BI ('... LY Switch'): MES vs mismo mes del año anterior
+            when '${inputs.win}' = 'MES' and f.pidx = a.aidx - 12                        then 'prev'
             when '${inputs.win}' = 'L4M' and f.pidx between a.aidx - 3  and a.aidx        then 'cur'
             when '${inputs.win}' = 'L4M' and f.pidx between a.aidx - 7  and a.aidx - 4    then 'prev'
             when '${inputs.win}' = 'TAM' and f.pidx between a.aidx - 11 and a.aidx        then 'cur'

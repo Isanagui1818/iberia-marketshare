@@ -4,17 +4,19 @@
 //   ID 4 = MES (month)      ID 3 = L4M (last 4 months)
 //   ID 2 = YTD              ID 1 = TAM (moving annual total)
 // The [Selected Period] text "MES" is also read by [Control de Visibilidad]
-// and [Período de Comparación]. Paste via Modeling -> New table.
+// and [Período de Comparación]. [Selected Period L3M] is the same axis labelled
+// for the L3M Segmento de Mercado page (ID 3 = L3M). Paste via Modeling -> New table.
 // =============================================================================
 
 _AuxPeriod =
 DATATABLE (
     "Selected Period",    STRING,
     "Selected Period ID", INTEGER,
+    "Selected Period L3M", STRING,
     {
-        { "MES", 4 },
-        { "L4M", 3 },
-        { "YTD", 2 },
-        { "TAM", 1 }
+        { "MES", 4, "MES" },
+        { "L4M", 3, "L3M" },
+        { "YTD", 2, "YTD" },
+        { "TAM", 1, "TAM" }
     }
 )

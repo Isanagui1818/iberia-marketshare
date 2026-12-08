@@ -1,8 +1,41 @@
 # Power BI — Model notes
 
-Reproduces the dashboards on the **synthetic** dataset
-(`data/synthetic/marketshare_synthetic.xlsx`). No real data involved. The model logic
-(87 measures + 6 field parameters + `_AuxPeriod`) lives as DAX in [`dax/`](dax/).
+## Ready-made report: `powerbi_anonimizado.pbix`
+
+The finished report is committed: **[`powerbi_anonimizado.pbix`](powerbi_anonimizado.pbix)**.
+Open it with Power BI Desktop — no setup needed.
+
+- **11 pages**, as in the original design: Menú · Glosario · Vista General · Performance ·
+  Evolución · Evolución barras · L4M / L3M Segmento de Mercado · Birth Rate · Informe
+  Dinámico, plus the L4M / L3M help tooltips. Same visuals, bookmarks (filter panels),
+  slicers and cross-filter interactions as the original; every name, logo and value of the
+  real project was replaced by the synthetic ones.
+- **Data source**: the committed CSVs in [`../dashboards/data/`](../dashboards/data/), read
+  over HTTPS from the public GitHub repo. The path is the Power Query parameter
+  **`RutaDatos`** (*Transformar datos → Administrar parámetros*); point it to any other copy
+  of the CSV folder (e.g. a fork) if needed. The data is already embedded, so the report
+  opens offline; **Inicio → Actualizar** reloads it. If Power BI asks for credentials for
+  `raw.githubusercontent.com`, choose **Anónimo**.
+- **Country**: the report shows the Iberian total (ES + PT). `FACT_TABLE[Country ID]` is
+  loaded but there is no `DIM_COUNTRY` filter, unlike the Streamlit/Evidence apps, where
+  "both flags" gives exactly the Power BI figures.
+- **Calendar**: `Current Year` / `Current Month` ("Año Actual" / "Mes Actual") are derived
+  from the last period of `DIM_CALENDAR`, so the default selection follows the data.
+
+### Period comparisons (as defined with the business)
+
+| Window | Compared with |
+|---|---|
+| **MES** | previous month (`Mes-1`) **and** same month last year (`Mes LY`). Vista General (period chart and company table) and Segmento de Mercado use **Mes LY**; the BPS card uses `BPS Mes` (vs `Mes-1`). |
+| **L3M** | the 3 months immediately before (e.g. Aug–Oct 2025 vs May–Jul 2025) |
+| **L4M** | the 4 months immediately before |
+| **YTD** | same YTD period of the previous year |
+| **TAM** | the previous 12 months |
+
+The Streamlit and Evidence apps implement the same windows; their figures match the
+report (checked on `Compañía SN`, `Valor €`, 07/2026).
+
+The rest of this file is the guide to **rebuild** the model from scratch.
 
 ## 1. Load
 

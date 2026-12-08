@@ -3,6 +3,8 @@
 # but they never get committed — avoids shipping any embedded data.
 *.pbix
 *.pbit
+# ...except the anonymized report: synthetic data only, reads the committed CSVs
+!powerbi/powerbi_anonimizado.pbix
 *.xlsx
 *.xlsm
 *.csv

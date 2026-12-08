@@ -31,6 +31,13 @@ market performance + Top 7) · `Performance` (field/KPI selectors, full metrics 
 the MES/L4M/YTD/TAM window model; selecting several months/years sums them and compares
 against the same period of the prior year(s) (`core.resolve`).
 
+**Period comparisons — same as the Power BI report** (`core.prev_window`): L3M / L4M vs
+the 3 / 4 months immediately before, YTD vs prior-year YTD, TAM vs the previous 12 months.
+MES is compared with the **same month last year** in Vista General (period chart and
+company table + Top 7), as the report's `... LY Switch` measures do; the BPS card shows
+`BPS Mes` (vs previous month), `BPS YTD` and `BPS TAM`, and Performance adds the `MES LY`
+columns next to `MES-1`. With both country flags selected the figures equal the report's.
+
 **Deep links** — `?page=<name>` opens a page directly, e.g.
 [`?page=Vista%20General`](https://iberia-marketshare.streamlit.app/?page=Vista%20General).
 
@@ -48,8 +55,9 @@ python -m streamlit run app.py        # opens http://localhost:8501
 ```
 
 > Reads `../data/*.csv`. The dataset now has ~19 anonymized companies (`Compañía SN` is the
-> focal one) so the "Top 7" makes sense — the source workbook was updated too, so a Power BI
-> refresh stays consistent.
+> focal one) so the "Top 7" makes sense. The Power BI report
+> ([`../../powerbi/powerbi_anonimizado.pbix`](../../powerbi/powerbi_anonimizado.pbix)) reads
+> these same CSVs, so both always show the same data.
 
 ## Fidelity note
 

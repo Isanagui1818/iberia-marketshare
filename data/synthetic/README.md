@@ -2,7 +2,10 @@
 
 The dashboards in `powerbi/` are reproduced on a **fully synthetic, anonymized** dataset.
 The workbook itself (`marketshare_synthetic.xlsx`) is **kept locally only** — it is
-`.gitignore`d so no binary/embedded data is committed. This file documents what it
+`.gitignore`d so no binary/embedded data is committed. Its tables are exported to the
+committed CSVs in [`../../dashboards/data/`](../../dashboards/data/), which is what the
+Power BI report (`powerbi/powerbi_anonimizado.pbix`) and the apps actually read — the
+workbook is not needed to open or refresh any of them. This file documents what it
 contains so the model is understandable from the repo alone.
 
 ## Workbook contents

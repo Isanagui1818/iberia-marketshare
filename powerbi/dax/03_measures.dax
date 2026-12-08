@@ -631,32 +631,24 @@ RETURN
 Ventas L3M LY =
 VAR MesSeleccionado =
     MAX('DIM_CALENDAR'[Date])
-
--- ⬅️ Retrocede 12 meses exactos desde la fecha seleccionada
-VAR MesSeleccionadoLY =
-    EDATE(MesSeleccionado, -12)
-
--- ⬅️ FECHA DE FIN del periodo LY (igual día que el seleccionado pero 12 meses atrás)
-VAR FinPeriodoLY =
-    MesSeleccionadoLY
-
--- ⬅️ FECHA DE INICIO del periodo LY = primer día del mes que está 2 meses antes que FinPeriodoLY
-VAR InicioPeriodoLY =
-    DATE(
-        YEAR(FinPeriodoLY),
-        MONTH(FinPeriodoLY) - 2,
-        1
-    )
-
-RETURN
+-- Primer día de la ventana L3M actual
+VAR InicioL3M =
+    DATE(YEAR(MesSeleccionado), MONTH(MesSeleccionado) - 2, 1)
+-- Ventana anterior: los 3 meses inmediatamente previos (misma lógica que L4M-1).
+-- Se mantiene el nombre "LY" para no romper los visuales y medidas que la usan.
+VAR FinAnterior =
+    InicioL3M - 1
+VAR InicioAnterior =
+    DATE(YEAR(FinAnterior), MONTH(FinAnterior) - 2, 1)
+VAR Resultado =
     CALCULATE(
         SUM('FACT_TABLE'[KPI Value]),
-        -- Ignora cualquier filtro existente (igual que tu medida original)
         REMOVEFILTERS('DIM_CALENDAR'),
-        -- Aplica el rango de los mismos 3 meses pero un año atrás
-        'DIM_CALENDAR'[Date] >= InicioPeriodoLY,
-        'DIM_CALENDAR'[Date] <= FinPeriodoLY
+        'DIM_CALENDAR'[Date] >= InicioAnterior &&
+        'DIM_CALENDAR'[Date] <= FinAnterior
     )
+RETURN
+    COALESCE(Resultado, 0)
 
 // [1. Ventas]
 Ventas L4M =

@@ -69,6 +69,8 @@ with base as (
         case
             when '${inputs.win}' = 'MES' and f.pidx = a.aidx                             then 'cur'
             when '${inputs.win}' = 'MES' and f.pidx = a.aidx - 1                         then 'prev'
+            -- MES también contra el mismo mes del año anterior (Ventas Mes LY del Power BI)
+            when '${inputs.win}' = 'MES' and f.pidx = a.aidx - 12                        then 'ly'
             when '${inputs.win}' = 'L4M' and f.pidx between a.aidx - 3  and a.aidx        then 'cur'
             when '${inputs.win}' = 'L4M' and f.pidx between a.aidx - 7  and a.aidx - 4    then 'prev'
             when '${inputs.win}' = 'TAM' and f.pidx between a.aidx - 11 and a.aidx        then 'cur'
@@ -90,6 +92,9 @@ agg as (
     select
         dimension,
         sum(value) filter (where bucket = 'cur')  as ventas,
+        sum(value) filter (where bucket = 'ly')   as ventas_ly,
+        case when sum(value) filter (where bucket = 'ly') = 0 then null
+             else sum(value) filter (where bucket = 'cur') / sum(value) filter (where bucket = 'ly') - 1 end as pct_crec_ly,
         sum(value) filter (where bucket = 'prev') as ventas_prev,
         sum(value) filter (where bucket = 'cur') - sum(value) filter (where bucket = 'prev') as crecimiento,
         case when sum(value) filter (where bucket = 'prev') = 0 then null
@@ -105,6 +110,12 @@ select
     replace(printf('%,d', cast(round(ventas) as bigint)), ',', '.') as ventas_fmt,
     replace(printf('%,d', cast(round(coalesce(ventas_prev,0)) as bigint)), ',', '.') as ventas_prev_fmt,
     replace(printf('%.1f', peso * 100), '.', ',') || ' %' as peso_fmt,
+    replace(printf('%,d', cast(round(coalesce(ventas_ly,0)) as bigint)), ',', '.') as ventas_ly_fmt,
+    case when pct_crec_ly is null then '–'
+         when pct_crec_ly > 0 then '<span style="color:#2E9E5B">▲ ' || replace(printf('%.1f', pct_crec_ly * 100), '.', ',') || ' %</span>'
+         when pct_crec_ly < 0 then '<span style="color:#D23B3B">▼ ' || replace(printf('%.1f', abs(pct_crec_ly) * 100), '.', ',') || ' %</span>'
+         else '<span style="color:#E8941A">– 0,0 %</span>'
+    end as pct_crec_ly_html,
     case when crecimiento is null then '–'
          when crecimiento > 0 then '<span style="color:#2E9E5B">▲ ' || replace(printf('%,d', cast(round(crecimiento) as bigint)), ',', '.') || '</span>'
          when crecimiento < 0 then '<span style="color:#D23B3B">▼ ' || replace(printf('%,d', cast(round(abs(crecimiento)) as bigint)), ',', '.') || '</span>'
@@ -126,4 +137,8 @@ order by ventas desc
     <Column id=crec_html       title="Crecimiento"  contentType=html />
     <Column id=pct_crec_html   title="%Crecimiento" contentType=html />
     <Column id=peso_fmt        title="%Peso" />
+{#if inputs.win === 'MES'}
+    <Column id=ventas_ly_fmt    title="Ventas Mes LY" />
+    <Column id=pct_crec_ly_html title="%Crecimiento Mes LY" contentType=html />
+{/if}
 </DataTable>

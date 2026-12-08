@@ -159,6 +159,11 @@ def page_glosario():
     st.markdown("""
 - **Ventas L4M / L4M-1** — *Ventas acumuladas de los últimos 4 meses.* L4M es la suma de los
   últimos 4 meses desde la fecha seleccionada; L4M-1, los 4 meses anteriores.
+- **Ventas L3M / L3M-1** — igual que L4M con 3 meses: los últimos 3 meses frente a los 3 meses
+  inmediatamente anteriores (p. ej. ago–oct 2025 frente a may–jul 2025).
+- **Ventas Mes / Mes-1 / Mes LY** — el mes seleccionado, el mes anterior y el mismo mes del año
+  anterior. En *Vista General* (gráfico de períodos y tabla de compañías) el MES se compara con
+  el **mismo mes del año anterior**; L4M, YTD y TAM, con su período anterior.
 - **Ventas TAM / TAM-1** — *Ventas acumuladas de los últimos 12 meses* (Total Año Móvil) y los
   12 meses previos.
 - **Ventas YTD / YTD-1** — *Acumulado del 1 de enero* hasta la fecha seleccionada, y el mismo
@@ -202,7 +207,8 @@ def page_vista():
             f"<span style='color:{C.color(dif, has6)}'>{C.es_pct(dif/v_prev if v_prev else 0)}</span>")
         kpi(k[3], "Market Share Mes", C.es_pct(ms))
         bps_html = ""
-        for tp in ["MES", "L4M", "YTD", "TAM"]:
+        # como la tarjeta BPS del Power BI: BPS Mes (vs mes anterior), BPS YTD y BPS TAM
+        for tp in ["MES", "YTD", "TAM"]:
             hasp = bool(C.window(a, tp, "prev"))
             msc = C.market_share(comp, mkt, C.window(a, tp, "current"))
             msp = C.market_share(comp, mkt, C.window(a, tp, "prev"))
@@ -236,15 +242,21 @@ def page_vista():
     if multi:
         st.caption("Reflejan el año seleccionado, no el filtro de meses.")
 
+    # Como en el Power BI (medidas '... Y-1 / LY Switch'): MES se compara con el mismo mes
+    # del año anterior; L4M, YTD y TAM con su bloque anterior.
+    def win(tipo, var):
+        return (C.window(a_chart, tipo, "current") if var == "current"
+                else C.prev_window(a_chart, tipo, mes_ly=True))
+
     def val(tipo, var):
         if metr == "Ventas":
-            return C.ventas(comp, C.window(a_chart, tipo, var))
-        msc = C.market_share(comp, mkt, C.window(a_chart, tipo, "current"))
+            return C.ventas(comp, win(tipo, var))
+        msc = C.market_share(comp, mkt, win(tipo, "current"))
         if metr == "BPS":
             # sin ventana anterior (borde de los datos) el BPS debe ser 0, no cuota×10000
-            wprev = C.window(a_chart, tipo, "prev")
+            wprev = win(tipo, "prev")
             return C.bps(msc, C.market_share(comp, mkt, wprev), bool(wprev))
-        return C.market_share(comp, mkt, C.window(a_chart, tipo, var))
+        return C.market_share(comp, mkt, win(tipo, var))
 
     def fmtval(v):
         # % para Market Share · BPS con decimales adaptativos (es_sig) · valor adaptativo para Ventas.
@@ -324,7 +336,8 @@ def page_vista():
     if not multi:
         tipo2 = h2.radio("Período", ["MES", "L4M", "YTD", "TAM"], horizontal=True, index=1,
                          label_visibility="collapsed", key="vg_perf")
-        cur2, prev2, _, _ = C.resolve(f["years"], f["months"], tipo2)
+        # MES vs mismo mes del año anterior, como la tabla del Power BI
+        cur2, prev2, _, _ = C.resolve(f["years"], f["months"], tipo2, mes_ly=True)
     else:
         h2.caption("Selección vs mismo período del año anterior")
         cur2, prev2, _, _ = C.resolve(f["years"], f["months"], "MES")
@@ -382,6 +395,9 @@ def page_performance():
         label = "Sel."
     t = C.breakdown_table(mkt, col, cur, prev, label)
     has_prior = t.attrs.get("has_prior", True)
+    if label == "MES":
+        # el Power BI ofrece para MES también la comparación con el mismo mes del año anterior
+        t = C.add_ly_columns(t, mkt, col, cur, C.prev_window(f["anchor"], "MES", mes_ly=True), label)
     pct = [c for c in t.columns if c.startswith("%") or "Market Share" in c]
     comp_cols = [c for c in t.columns if "Crecimiento" in c or c.startswith("BPS")]
     fmt = {}

@@ -2,7 +2,12 @@
 > _Streamlit and Evidence are both operational and published. Looker Studio is still
 > pending development._
 
-Each dashboard reimplements the Power BI report on the synthetic dataset — including
+Each dashboard reimplements the Power BI report
+([`../powerbi/powerbi_anonimizado.pbix`](../powerbi/powerbi_anonimizado.pbix)) on the
+same synthetic dataset, with the same period comparisons (MES vs previous month and vs
+same month last year, L3M/L4M vs the previous 3/4 months, YTD vs prior-year YTD, TAM vs
+the previous 12 months) — with "both flags" selected, their figures match the Power BI
+report. They add
 the **country dimension** (ES ~70 % / PT ~30 % of market value), exposed in Streamlit and
 Evidence as a country toggle with **mini-flag buttons** (both flags = Iberia · ES ·
 PT, same look in both apps) on every page. Once a dashboard

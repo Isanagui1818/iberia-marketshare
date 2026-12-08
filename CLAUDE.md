@@ -17,7 +17,7 @@ sql/                     Snowflake medallion DWH (Bronze STG -> Silver DWH/TRA -
   03_gold_dmt/   pt|es   data marts
   04_gold_star_schema/   build of the BI consumption star schema (matches dashboards/data)
   99_shared/             conformed dims (calendar, units)
-powerbi/                 Power BI model as DAX (measures, field params) + notes
+powerbi/                 powerbi_anonimizado.pbix (the report) + model as DAX + notes
   dax/                   01 _AuxPeriod · 02 field parameters · 03 the 87 measures + bulk .csx
 dashboards/              BI layer on the synthetic data — 3 comparable builds
   data/                  star schema exported to CSV (synthetic, committed)
@@ -64,6 +64,15 @@ Dynamic period framework: `_AuxPeriod` selector (MES/L4M/YTD/TAM) drives `...Per
 measures with `-1`/`LY` variants. Market Share = share within `Manufacturer`; BPS = share
 delta ×10 000; %Peso = weight vs the field-parameter total. 87 measures + 6 field parameters
 in `powerbi/dax/` (bulk-create with `tabular_editor_bulk.csx`).
+- **`powerbi/powerbi_anonimizado.pbix`** is committed (exception in `.gitignore`). Its Power
+  Query reads the CSVs from GitHub raw via the `RutaDatos` parameter + `LeerCsv` function —
+  never point it at a local path (it would leak the machine's user folder into the repo).
+- **Period rules (client-defined, keep them)**: L3M and L4M compare with the 3/4 months
+  immediately before (`Ventas L3M LY` keeps its legacy name but is the previous block). MES
+  is compared with the same month last year in Vista General (period chart, company table,
+  Top 7) and Segmento; the BPS card uses BPS Mes (vs previous month). Streamlit
+  (`core.prev_window(..., mes_ly=True)`) and Evidence replicate this; figures match the pbix
+  under "Ambos".
 
 ## Streamlit app (`dashboards/streamlit/`)
 8 pages: Menú · Glosario · Vista General · Performance · Evolución · Segmento de Mercado ·

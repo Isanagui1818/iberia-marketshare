@@ -13,8 +13,8 @@ Table mt = Model.Tables.Contains("Measure") ? Model.Tables["Measure"]
 // 2) Period-type selector
 if(!Model.Tables.Contains("_AuxPeriod"))
     Model.AddCalculatedTable("_AuxPeriod",
-        @"DATATABLE(""Selected Period"", STRING, ""Selected Period ID"", INTEGER,
-        {{""MES"",4},{""L4M"",3},{""YTD"",2},{""TAM"",1}})");
+        @"DATATABLE(""Selected Period"", STRING, ""Selected Period ID"", INTEGER, ""Selected Period L3M"", STRING,
+        {{""MES"",4,""MES""},{""L4M"",3,""L3M""},{""YTD"",2,""YTD""},{""TAM"",1,""TAM""}})");
 
 // 3) Measures
 if(!mt.Measures.Contains("Fecha Último Período Cargado - Sell In")) mt.AddMeasure("Fecha Último Período Cargado - Sell In", @"
@@ -448,32 +448,24 @@ if(!mt.Measures.Contains("Market Share YTD")) mt.AddMeasure("Market Share YTD", 
 if(!mt.Measures.Contains("Ventas L3M LY")) mt.AddMeasure("Ventas L3M LY", @"
 VAR MesSeleccionado =
     MAX('DIM_CALENDAR'[Date])
-
--- ⬅️ Retrocede 12 meses exactos desde la fecha seleccionada
-VAR MesSeleccionadoLY =
-    EDATE(MesSeleccionado, -12)
-
--- ⬅️ FECHA DE FIN del periodo LY (igual día que el seleccionado pero 12 meses atrás)
-VAR FinPeriodoLY =
-    MesSeleccionadoLY
-
--- ⬅️ FECHA DE INICIO del periodo LY = primer día del mes que está 2 meses antes que FinPeriodoLY
-VAR InicioPeriodoLY =
-    DATE(
-        YEAR(FinPeriodoLY),
-        MONTH(FinPeriodoLY) - 2,
-        1
-    )
-
-RETURN
+-- Primer día de la ventana L3M actual
+VAR InicioL3M =
+    DATE(YEAR(MesSeleccionado), MONTH(MesSeleccionado) - 2, 1)
+-- Ventana anterior: los 3 meses inmediatamente previos (misma lógica que L4M-1).
+-- Se mantiene el nombre ""LY"" para no romper los visuales y medidas que la usan.
+VAR FinAnterior =
+    InicioL3M - 1
+VAR InicioAnterior =
+    DATE(YEAR(FinAnterior), MONTH(FinAnterior) - 2, 1)
+VAR Resultado =
     CALCULATE(
         SUM('FACT_TABLE'[KPI Value]),
-        -- Ignora cualquier filtro existente (igual que tu medida original)
         REMOVEFILTERS('DIM_CALENDAR'),
-        -- Aplica el rango de los mismos 3 meses pero un año atrás
-        'DIM_CALENDAR'[Date] >= InicioPeriodoLY,
-        'DIM_CALENDAR'[Date] <= FinPeriodoLY
-    )", "1. Ventas");
+        'DIM_CALENDAR'[Date] >= InicioAnterior &&
+        'DIM_CALENDAR'[Date] <= FinAnterior
+    )
+RETURN
+    COALESCE(Resultado, 0)", "1. Ventas");
 if(!mt.Measures.Contains("%Crecimiento Mes LY")) mt.AddMeasure("%Crecimiento Mes LY", @"
 IF(
     -- 1. Condición: Si las ventas del Mes Anterior son 0 o BLANK (denominador cero)

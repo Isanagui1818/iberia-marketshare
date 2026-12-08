@@ -8,10 +8,13 @@ Power BI (medidas DAX `...Período Switch` sobre el selector `_AuxPeriod`).
 
 ## Períodos
 
-- **MES** — el mes seleccionado.
+- **MES / Mes-1 / Mes LY** — el mes seleccionado, el mes anterior y el mismo mes del año
+  anterior. En _Vista General_ (tabla y Top 7 de compañías) el MES se compara con el
+  **mismo mes del año anterior**; en los KPIs, con el mes anterior.
 - **L4M / L4M-1** — _ventas acumuladas de los últimos 4 meses_ desde la fecha
   seleccionada; **L4M-1** son los 4 meses inmediatamente anteriores.
-- **L3M** — variante de 3 meses (usada en _Segmento de Mercado_).
+- **L3M / L3M-1** — igual con 3 meses (usada en _Segmento de Mercado_): los últimos 3
+  meses frente a los 3 inmediatamente anteriores (p. ej. ago–oct 2025 frente a may–jul 2025).
 - **YTD / YTD-1** — _acumulado desde el 1 de enero_ hasta la fecha seleccionada, y el
   mismo período del año anterior.
 - **TAM / TAM-1** — _Total Año Móvil_: los últimos 12 meses, y los 12 meses previos.

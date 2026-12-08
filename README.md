@@ -56,7 +56,7 @@ sql/
 ├── 04_gold_star_schema/  BI consumption star schema (source of dashboards/data)
 └── 99_shared/            conformed dimensions (calendar, units)
 
-powerbi/                  Power BI model as DAX (measures, field params) + notes
+powerbi/                  Power BI report (.pbix) + model as DAX (measures, field params) + notes
 dashboards/               BI layer on the synthetic data — 3 comparable builds
 ├── data/                 star schema exported to CSV (synthetic, committed)
 ├── streamlit/            Python app (built & tested)
@@ -64,9 +64,21 @@ dashboards/               BI layer on the synthetic data — 3 comparable builds
 └── looker-studio/        no-code build kit + make_flat_fact.py (generates the flat CSV)
 ```
 
+## Power BI report
+
+[`powerbi/powerbi_anonimizado.pbix`](powerbi/powerbi_anonimizado.pbix) is the reference
+report: the original 11-page Power BI design (pages, visuals, bookmarks, slicer panels and
+cross-filter interactions) rebuilt on the synthetic data, with the 87 DAX measures of
+[`powerbi/dax/`](powerbi/dax/). Open it with **Power BI Desktop** (free, Windows): it
+already contains the data, and **Inicio → Actualizar** reloads it straight from the
+committed CSVs in [`dashboards/data/`](dashboards/data/) on GitHub (the `RutaDatos`
+parameter), so it works on any machine without local files. Details in
+[`powerbi/model-notes.md`](powerbi/model-notes.md).
+
 ## Dashboards
 
-The same synthetic data, surfaced three ways so you can compare —
+The same synthetic data, surfaced three more ways so you can compare with the Power BI
+report —
 see [`dashboards/`](dashboards/): a **Streamlit** Python app (full dynamic
 period framework, tested), an **Evidence.dev** SQL/Markdown site, and a
 **Looker Studio** build kit. Every page carries a **country filter**

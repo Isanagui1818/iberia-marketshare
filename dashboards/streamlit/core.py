@@ -84,10 +84,20 @@ def window(anchor, tipo, variant):
     return []
 
 
-def resolve(years, months, tipo):
+def prev_window(anchor, tipo, mes_ly=False):
+    """Ventana de comparación. Por defecto el bloque inmediatamente anterior (Mes-1, L3M-1,
+    L4M-1, YTD-1, TAM-1). Con mes_ly=True el MES se compara con el MISMO MES DEL AÑO ANTERIOR,
+    como las medidas '... LY Switch' del Power BI (Vista General y Segmento de Mercado)."""
+    if mes_ly and tipo == "MES":
+        return window(anchor, "MES", "ly")
+    return window(anchor, tipo, "prev")
+
+
+def resolve(years, months, tipo, mes_ly=False):
     """Resuelve (períodos_actual, períodos_anterior, has_prior, multi) según la selección.
     - Un único período (1 año, 1 mes) -> modo ventana: usa window(anchor, tipo) con
-      MES/L4M/YTD/TAM y compara contra el bloque inmediatamente anterior.
+      MES/L4M/YTD/TAM y compara contra el bloque inmediatamente anterior (o, con
+      mes_ly=True, el MES contra el mismo mes del año anterior).
     - Selección múltiple (varios meses y/o años) -> suma los períodos elegidos y compara
       contra los mismos meses con los años desplazados atrás tantos años como años
       seleccionados (p. ej. May+Jun 2023 -> May+Jun 2022; 2022+2023 -> 2020+2021),
@@ -98,7 +108,8 @@ def resolve(years, months, tipo):
         a = years[0] * 100 + months[0]
         if a not in PERIODS:
             a = max(p for p in PERIODS if p <= a)
-        return window(a, tipo, "current"), window(a, tipo, "prev"), bool(window(a, tipo, "prev")), False
+        prev = prev_window(a, tipo, mes_ly)
+        return window(a, tipo, "current"), prev, bool(prev), False
     n = len(years)
     cur = sorted(p for y in years for m in months if (p := y * 100 + m) in PERIODS)
     prev = sorted(p for y in years for m in months if (p := (y - n) * 100 + m) in PERIODS)
@@ -190,6 +201,28 @@ def breakdown_table(mkt_df, field_col, cur, prev, label):
     }).sort_values(f"Ventas {label}", ascending=False).reset_index(drop=True)
     df.attrs["has_prior"] = has_prior
     return df
+
+
+def add_ly_columns(df, mkt_df, field_col, cur, ly, label):
+    """Añade a breakdown_table las columnas '<label> LY' (vs mismo período del año anterior):
+    Ventas, Crecimiento, %Crecimiento, Market Share y BPS. Sin período LY valen 0."""
+    has_ly = bool(ly)
+    tot_cur, tot_ly = ventas(mkt_df, cur), ventas(mkt_df, ly)
+    v = sales_by(mkt_df, field_col, cur)
+    vl = sales_by(mkt_df, field_col, ly).reindex(v.index, fill_value=0.0)
+    ms = v / tot_cur if tot_cur else v * 0.0
+    msl = vl / tot_ly if tot_ly else vl * 0.0
+    extra = pd.DataFrame({
+        field_col: v.index.to_numpy(),
+        f"Ventas {label} LY": vl.to_numpy(),
+        f"Crecimiento {label} LY": ((v - vl) if has_ly else v * 0.0).to_numpy(),
+        f"%Crecimiento {label} LY": (v / vl - 1).where(vl != 0, 0.0).to_numpy(),
+        f"Market Share {label} LY": msl.to_numpy(),
+        f"BPS {label} LY": ((ms - msl) * 10000 if has_ly else v * 0.0).to_numpy(),
+    })
+    out = df.merge(extra, on=field_col, how="left")
+    out.attrs.update(df.attrs)
+    return out
 
 
 # --------------------------------------------------------------------------- #
