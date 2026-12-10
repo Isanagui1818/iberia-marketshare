@@ -64,3 +64,15 @@ python -m streamlit run app.py        # opens http://localhost:8501
 Structure, colors, the dynamic selectors and all the measures are replicated. Streamlit is
 not pixel-perfect vs Power BI (different engine); a few native-visual details are
 approximated, not cloned.
+
+## Despliegue (Streamlit Community Cloud)
+
+La app se publica sin servidor propio, leyendo el repo de GitHub:
+
+1. En [share.streamlit.io](https://share.streamlit.io) → **Create app** → repositorio
+   `Isanagui1818/iberia-marketshare`, rama `main`.
+2. **Main file path**: `dashboards/streamlit/app.py` (las dependencias se leen de
+   `dashboards/streamlit/requirements.txt`, y los datos de `dashboards/data/` por ruta relativa).
+3. Desplegar. Las actualizaciones de `main` se aplican al reiniciar la app.
+
+Los datos se cargan con `core.load()`, que omite las tablas territoriales (no las usa esta app).
