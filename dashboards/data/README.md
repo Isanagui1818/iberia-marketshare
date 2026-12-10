@@ -16,3 +16,8 @@ safe to commit (unlike the source workbook, these are tracked on purpose).
 
 Regenerate the model tables by re-running the export step after changing the workbook,
 then re-run `make_flat_fact.py`.
+
+- **Territorio (España)**: `DIM_TERRITORIO.csv` (52 provincias con su Comunidad Autónoma) y
+  `FACT_TERRITORIAL.csv` (Período × Producto × Territorio × KPI, solo España). Su suma por
+  provincia cuadra con el total de España de `FACT_TABLE`. Generados con
+  `python ../../data/synthetic/add_territory.py`. Ver `../powerbi/territorial/README.md`.

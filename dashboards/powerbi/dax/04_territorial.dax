@@ -1,0 +1,39 @@
+// ============================================================================
+// 04 · Nivel territorial (España: Comunidad Autónoma > Provincia)
+// Tablas: FACT_TERRITORIAL, DIM_TERRITORIO (ver ../territorial/README.md).
+// Home table de las medidas: Measure (igual que 03_measures.dax).
+// Requiere DIM_CALENDAR marcada como tabla de fechas (para DATEADD).
+// Sin verificar en Power BI Desktop todavía: revisar el resultado en la página
+// "Territorio" antes de darlo por bueno.
+// ============================================================================
+
+// Ventas en el territorio seleccionado (respeta KPI, Compañía, producto, período…)
+Ventas Territorio =
+CALCULATE ( SUM ( FACT_TERRITORIAL[KPI Value] ) )
+
+// Total del mercado en el mismo territorio y los mismos filtros de producto/KPI,
+// pero sin el filtro de Compañía -> denominador de la cuota
+Mercado Territorio =
+CALCULATE ( [Ventas Territorio], ALL ( DIM_PROD[Manufacturer] ) )
+
+// Cuota de mercado de la(s) Compañía(s) seleccionada(s) dentro de cada territorio
+MS% Territorio =
+DIVIDE ( [Ventas Territorio], [Mercado Territorio] )
+
+// Peso del territorio sobre el total de España (suma 100 % en los niveles de la
+// jerarquía que no se filtran)
+Peso % Territorio =
+DIVIDE ( [Ventas Territorio], CALCULATE ( [Ventas Territorio], ALL ( DIM_TERRITORIO ) ) )
+
+// Variación de cuota vs mes anterior, en puntos básicos (cuota × 10 000)
+// Devuelve 0 si no hay mes anterior con datos (misma regla que el resto de BPS)
+BPS Territorio =
+VAR MsAnterior =
+    CALCULATE ( [MS% Territorio], DATEADD ( DIM_CALENDAR[Date], -1, MONTH ) )
+VAR MsActual = [MS% Territorio]
+RETURN
+    IF (
+        ISBLANK ( MsAnterior ) || ISBLANK ( MsActual ),
+        0,
+        ( MsActual - MsAnterior ) * 10000
+    )

@@ -112,3 +112,10 @@ KPI cards and a trend over `DIM_CALENDAR`, a ranking bar on the `ParameterField`
 the `ParameterMarket Período` measure parameter, slicers for `_AuxPeriod`, the "Métrica"
 field (Volumen Kg / Valor € / Unidades / Volumen L) and Channel. Export key views to
 `dashboards/powerbi/screenshots/` for the README.
+
+## 7. Territorio (España: Comunidad Autónoma > Provincia)
+
+Página territorial en [`territorial/`](territorial/): tablas `FACT_TERRITORIAL` y `DIM_TERRITORIO`
+(CSV versionados), consultas Power Query, medidas `dax/04_territorial.dax` y la estructura de la
+página. Pasos y relaciones en [`territorial/README.md`](territorial/README.md). El `.pbix` del
+informe no incluye esta página hasta que se monte en Power BI Desktop.

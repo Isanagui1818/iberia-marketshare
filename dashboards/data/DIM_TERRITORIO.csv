@@ -1,0 +1,53 @@
+Territory ID,Provincia,CCAA ID,Comunidad Autónoma
+1,Araba/Álava,16,País Vasco
+2,Albacete,8,Castilla-La Mancha
+3,Alicante/Alacant,10,Comunitat Valenciana
+4,Almería,1,Andalucía
+5,Ávila,7,Castilla y León
+6,Badajoz,11,Extremadura
+7,Illes Balears,4,Illes Balears
+8,Barcelona,9,Cataluña
+9,Burgos,7,Castilla y León
+10,Cáceres,11,Extremadura
+11,Cádiz,1,Andalucía
+12,Castellón/Castelló,10,Comunitat Valenciana
+13,Ciudad Real,8,Castilla-La Mancha
+14,Córdoba,1,Andalucía
+15,A Coruña,12,Galicia
+16,Cuenca,8,Castilla-La Mancha
+17,Girona,9,Cataluña
+18,Granada,1,Andalucía
+19,Guadalajara,8,Castilla-La Mancha
+20,Gipuzkoa,16,País Vasco
+21,Huelva,1,Andalucía
+22,Huesca,2,Aragón
+23,Jaén,1,Andalucía
+24,León,7,Castilla y León
+25,Lleida,9,Cataluña
+26,La Rioja,17,La Rioja
+27,Lugo,12,Galicia
+28,Madrid,13,Comunidad de Madrid
+29,Málaga,1,Andalucía
+30,Murcia,14,Región de Murcia
+31,Navarra,15,Comunidad Foral de Navarra
+32,Ourense,12,Galicia
+33,Asturias,3,Principado de Asturias
+34,Palencia,7,Castilla y León
+35,Las Palmas,5,Canarias
+36,Pontevedra,12,Galicia
+37,Salamanca,7,Castilla y León
+38,Santa Cruz de Tenerife,5,Canarias
+39,Cantabria,6,Cantabria
+40,Segovia,7,Castilla y León
+41,Sevilla,1,Andalucía
+42,Soria,7,Castilla y León
+43,Tarragona,9,Cataluña
+44,Teruel,2,Aragón
+45,Toledo,8,Castilla-La Mancha
+46,Valencia/València,10,Comunitat Valenciana
+47,Valladolid,7,Castilla y León
+48,Bizkaia,16,País Vasco
+49,Zamora,7,Castilla y León
+50,Zaragoza,2,Aragón
+51,Ceuta,18,Ciudad Autónoma de Ceuta
+52,Melilla,19,Ciudad Autónoma de Melilla
