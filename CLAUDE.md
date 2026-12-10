@@ -166,6 +166,12 @@ field-selector dropdowns.
   advisories are only `svelte@4` / `vite@5` / `@sveltejs/kit` — locked by Evidence 40
   itself with no patched compatible release; npm's only "fix" is a breaking downgrade to
   evidence v29, so left as-is (build-time only, not in the published site).
+  **Accepted residual risk (decided by the owner)**: evidence 40.1.8 is the latest release,
+  so no upgrade path exists. Forcing `@sveltejs/kit` ^2.70.4 breaks the prerender (500s) and
+  forcing `vite` ^6 breaks the build; `zod` 4 breaks the build too. Remaining alerts (~4 high,
+  3 low, 26 medium in Dependabot) are in `@evidence-dev/*`, kit 2.8, vite 5 and zod 3, and
+  affect the build/dev toolchain, not the static site. Re-check when Evidence publishes a
+  newer release (`npm view @evidence-dev/evidence version`).
   **Sandbox note**: `npm run sources` needs `extensions.duckdb.org` (DuckDB parquet wasm
   extension), which the agent network policy blocks — it works in CI/locally; `evidence build`
   itself completes here.
