@@ -65,11 +65,19 @@ created as DAX (see [`dax/`](dax/)).
 
 > Do **not** also relate `DIM_PROD[Category ID] → DIM_CATEGORY`: it would create a
 > second path FACT→DIM_CATEGORY and an ambiguous filter. Category is filtered directly
-> from the fact. `_AuxPeriod` and the `Parameter*` tables stay **disconnected**.
+> from the fact. `_AuxPeriod` stays **disconnected**. The field-parameter tables are linked to
+> `_AuxKPIs[Selected KPI ID]` on purpose (both directions): the report's KPI slicers filter
+> through it.
+>
+> `DIM_COUNTRY` is **not** imported in the `.pbix` yet, so `FACT_TABLE[Country ID]` has no
+> relationship. The Streamlit and Evidence apps do use it.
 
 ## 3. Date table
 
 Mark `DIM_CALENDAR` as date table (**Table tools → Mark as date table**, column `Date`).
+Turn **Auto date/time off** (*File → Options and settings → Options → Data load → Time
+intelligence*): the report does not use the auto-generated `LocalDateTable` tables, and
+they were removed from the `.pbix`.
 Grain is monthly (each row = first day of month), so the month/year time-intelligence in
 the measures works.
 
@@ -78,7 +86,7 @@ the measures works.
 Don't rewrite anything — paste from [`dax/`](dax/) in this order:
 
 1. `dax/01_calculated_tables.dax` → `_AuxPeriod` (period-type selector).
-2. Create an empty table `Measure`, then `dax/03_measures.dax` → the 87 measures.
+2. Create an empty table `Measure`, then `dax/03_measures.dax` → the 86 measures.
 3. `dax/02_field_parameters.dax` → the 6 field parameters (create via *New parameter →
    Fields*, then paste the block).
 

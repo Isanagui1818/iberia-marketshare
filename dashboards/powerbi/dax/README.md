@@ -1,6 +1,6 @@
 # DAX reproduction kit
 
-The full Power BI logic — **87 measures + 6 field parameters + 1 helper table** — lives
+The full Power BI logic — **86 measures + 6 field parameters + 1 helper table** — lives
 here as plain DAX, so the report can be rebuilt on the synthetic dataset by **pasting**,
 not rewriting. The synthetic Excel (`data/synthetic/`) holds **only data**; everything
 below is DAX, exactly as in the original model (already anonymized).
@@ -19,7 +19,7 @@ switch), and **%Crecimiento**. Breakdowns are swapped live with `ParameterField`
 | File | Creates | How to paste |
 |------|---------|--------------|
 | `01_calculated_tables.dax` | `_AuxPeriod` (period-type selector) | Modeling → **New table** |
-| `03_measures.dax`          | 87 measures (home table `Measure`) | **New measure**, or bulk via Tabular Editor |
+| `03_measures.dax`          | 86 measures (home table `Measure`) | **New measure**, or bulk via Tabular Editor |
 | `02_field_parameters.dax`  | `ParameterField`, `ParameterKPIs`, `ParameterMarket Año/Período` + their `-1` | New parameter → Fields, then replace DAX |
 
 ## Rebuild order (dependencies)
@@ -28,7 +28,7 @@ switch), and **%Crecimiento**. Breakdowns are swapped live with `ParameterField`
 2. Relationships + mark `DIM_CALENDAR` as date table (see `../model-notes.md`).
 3. Paste `01_calculated_tables.dax` → `_AuxPeriod`.
 4. Create an empty table named **`Measure`** (Enter data → empty) to home the measures.
-5. Paste `03_measures.dax` → the 87 measures. Creation order doesn't matter; they
+5. Paste `03_measures.dax` → the 86 measures. Creation order doesn't matter; they
    cross-reference each other and resolve automatically.
 6. Create the field parameters from `02_field_parameters.dax` **last** (they reference
    the measures and `_AuxPeriod`).
@@ -47,14 +47,14 @@ switch), and **%Crecimiento**. Breakdowns are swapped live with `ParameterField`
 
 ## Fast path — create everything in one shot (recommended)
 
-Don't paste 87 measures by hand. Use **Tabular Editor 2** (free):
+Don't paste 86 measures by hand. Use **Tabular Editor 2** (free):
 
 1. Install Tabular Editor 2 → it appears in Power BI's **External Tools** ribbon.
 2. Refresh the data first (the model must be loaded), then open **External Tools →
    Tabular Editor**.
 3. Open the **`C# Script`** tab, paste the contents of
    [`tabular_editor_bulk.csx`](tabular_editor_bulk.csx), and **Run (F5)**. This creates
-   `_AuxPeriod` + the 87 measures (in a `Measure` table) at once. It's re-runnable (skips
+   `_AuxPeriod` + the 86 measures (in a `Measure` table) at once. It's re-runnable (skips
    what already exists).
 4. Press **Ctrl+S** in Tabular Editor to write the changes back into Power BI.
 

@@ -68,7 +68,7 @@ dashboards/               BI layer on the synthetic data
 
 [`dashboards/powerbi/powerbi_anonimizado.pbix`](dashboards/powerbi/powerbi_anonimizado.pbix) is the reference
 report: the original 11-page Power BI design (pages, visuals, bookmarks, slicer panels and
-cross-filter interactions) rebuilt on the synthetic data, with the 87 DAX measures of
+cross-filter interactions) rebuilt on the synthetic data, with the 86 DAX measures of
 [`dashboards/powerbi/dax/`](dashboards/powerbi/dax/). Open it with **Power BI Desktop** (free, Windows): it
 already contains the data, and **Inicio → Actualizar** reloads it straight from the
 committed CSVs in [`dashboards/data/`](dashboards/data/) on GitHub (the `RutaDatos`

@@ -1,5 +1,5 @@
 // =============================================================================
-// Tabular Editor 2 (free) — bulk-create _AuxPeriod + the 87 measures in one run.
+// Tabular Editor 2 (free) — bulk-create _AuxPeriod + the 86 measures in one run.
 // HOW: Power BI Desktop -> External Tools -> Tabular Editor -> "C# Script" tab
 //      -> paste this -> Run (F5) -> back in Tabular Editor press Ctrl+S to save
 //      the changes into the Power BI model.
@@ -105,12 +105,12 @@ if(!mt.Measures.Contains("Ventas Globales L4M Switch")) mt.AddMeasure("Ventas Gl
         ""Etapa"", CALCULATE([Ventas L4M], REMOVEFILTERS(DIM_PROD[Etapas]))
           )", "1. Ventas");
 if(!mt.Measures.Contains("Control de Visibilidad")) mt.AddMeasure("Control de Visibilidad", @"
-VAR PeriodoSeleccionado = SELECTEDVALUE('_AuxPeriod'[Selected Period])
+VAR PeriodoSeleccionado = SELECTEDVALUE('_AuxPeriod'[Selected Period ID])
 RETURN
     IF(
-        PeriodoSeleccionado = ""MES"",
-        ""#1467BC"", -- Color del texto (Negro) cuando está seleccionado 'MES'
-        ""#FFFFFF00"" -- Color Transparente cuando NO está seleccionado 'MES'
+        PeriodoSeleccionado = 4, -- 4 = MES
+        ""#1467BC"", -- Color del texto cuando está seleccionado 'MES'
+        ""#FFFFFF00"" -- Color transparente cuando NO está seleccionado 'MES'
     )", "4. Variables Texto");
 if(!mt.Measures.Contains("Ventas YTD-1")) mt.AddMeasure("Ventas YTD-1", @"
 VAR UltimaFechaSeleccionada =
@@ -527,17 +527,17 @@ SWITCH (
     1, [Ventas TAM-1]
 )", "1. Ventas");
 if(!mt.Measures.Contains("Período de Comparación")) mt.AddMeasure("Período de Comparación", @"
-VAR PeriodoSeleccionado = SELECTEDVALUE('_AuxPeriod'[Selected Period])
+VAR PeriodoSeleccionado = SELECTEDVALUE('_AuxPeriod'[Selected Period ID])
 RETURN
     IF(
-        PeriodoSeleccionado = ""MES"",
+        PeriodoSeleccionado = 4,
         ""Período Mes vs Mes LY"",
         BLANK()
     )", "4. Variables Texto");
 if(!mt.Measures.Contains("Market Share L4M")) mt.AddMeasure("Market Share L4M", @"
 DIVIDE(
     [Ventas L4M], CALCULATE([Ventas L4M], REMOVEFILTERS(DIM_PROD[Manufacturer])),0)", "2. Market Share y %");
-if(!mt.Measures.Contains("Crecimiento Mes")) mt.AddMeasure("Crecimiento Mes", @"CALCULATE([Ventas Mes] - [Ventas Mes-1])", "1. Ventas");
+if(!mt.Measures.Contains("Crecimiento Mes")) mt.AddMeasure("Crecimiento Mes", @"[Ventas Mes] - [Ventas Mes-1]", "1. Ventas");
 if(!mt.Measures.Contains("%Peso YTD-1")) mt.AddMeasure("%Peso YTD-1", @"DIVIDE([Ventas YTD-1], [Ventas Globales YTD-1 Switch],0)", "2. Market Share y %");
 if(!mt.Measures.Contains("%Peso TAM")) mt.AddMeasure("%Peso TAM", @"DIVIDE([Ventas TAM], [Ventas Globales TAM Switch],0)", "2. Market Share y %");
 if(!mt.Measures.Contains("Market Share")) mt.AddMeasure("Market Share", @"
@@ -557,8 +557,8 @@ SWITCH (
     2, [BPS YTD],
     1, [BPS TAM]
 )", "3. BPS");
-if(!mt.Measures.Contains("Crecimiento Mes LY")) mt.AddMeasure("Crecimiento Mes LY", @"CALCULATE([Ventas Mes]-[Ventas Mes LY])", "1. Ventas");
-if(!mt.Measures.Contains("Crecimiento TAM")) mt.AddMeasure("Crecimiento TAM", @"CALCULATE([Ventas TAM] - [Ventas TAM-1])", "1. Ventas");
+if(!mt.Measures.Contains("Crecimiento Mes LY")) mt.AddMeasure("Crecimiento Mes LY", @"[Ventas Mes] - [Ventas Mes LY]", "1. Ventas");
+if(!mt.Measures.Contains("Crecimiento TAM")) mt.AddMeasure("Crecimiento TAM", @"[Ventas TAM] - [Ventas TAM-1]", "1. Ventas");
 if(!mt.Measures.Contains("%Peso Mes LY")) mt.AddMeasure("%Peso Mes LY", @"DIVIDE([Ventas Mes LY], [Ventas Globales Mes LY Switch],0)", "2. Market Share y %");
 if(!mt.Measures.Contains("Ventas Globales Mes LY Switch")) mt.AddMeasure("Ventas Globales Mes LY Switch", @"
     SWITCH(MAX(ParameterField[ParameterField]),
@@ -593,8 +593,8 @@ SWITCH (
     2, [%Crecimiento YTD],
     1, [%Crecimiento TAM]
 )", "2. Market Share y %");
-if(!mt.Measures.Contains("Crecimiento L4M")) mt.AddMeasure("Crecimiento L4M", @"CALCULATE([Ventas L4M] - [Ventas L4M-1])", "1. Ventas");
-if(!mt.Measures.Contains("Crecimiento YTD")) mt.AddMeasure("Crecimiento YTD", @"CALCULATE([Ventas YTD]-[Ventas YTD-1])", "1. Ventas");
+if(!mt.Measures.Contains("Crecimiento L4M")) mt.AddMeasure("Crecimiento L4M", @"[Ventas L4M] - [Ventas L4M-1]", "1. Ventas");
+if(!mt.Measures.Contains("Crecimiento YTD")) mt.AddMeasure("Crecimiento YTD", @"[Ventas YTD] - [Ventas YTD-1]", "1. Ventas");
 if(!mt.Measures.Contains("Market Share L3M LY")) mt.AddMeasure("Market Share L3M LY", @"
 DIVIDE(
     [Ventas L3M LY], CALCULATE([Ventas L3M LY], REMOVEFILTERS(DIM_PROD[Manufacturer])),0)", "2. Market Share y %");
@@ -713,10 +713,6 @@ RETURN
         'dim_calendar'[date] >= PrimerDiaMismoMesAnyoAnterior,
         'dim_calendar'[date] <= UltimoDiaMismoMesAnyoAnterior
     )", "1. Ventas");
-if(!mt.Measures.Contains("Fecha Último Período Cargado")) mt.AddMeasure("Fecha Último Período Cargado", @"
-VAR UltimaFecha = MAX(DIM_CALENDAR[Date])
-RETURN
-""Último Período Cargado: "" & FORMAT(UltimaFecha, ""MM/YYYY"")", "4. Variables Texto");
 if(!mt.Measures.Contains("Crecimiento Ventas Períodos Switch")) mt.AddMeasure("Crecimiento Ventas Períodos Switch", @"
 SWITCH (
     SUM ( _AuxPeriod[Selected Period ID] ),

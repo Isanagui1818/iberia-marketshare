@@ -1,5 +1,5 @@
 // =============================================================================
-// Measures (87) — real model, anonymized. Home table: 'Measure'.
+// Measures (86) — real model, anonymized. Home table: 'Measure'.
 // Create an empty table named "Measure" first, then add these via New measure
 // (or bulk-import with Tabular Editor). Requires DIM_CALENDAR as date table,
 // _AuxPeriod (01_calculated_tables.dax) and the star-schema relationships.
@@ -224,17 +224,17 @@ BPS YTD =
 
 // [4. Variables Texto]
 Control de Visibilidad =
-VAR PeriodoSeleccionado = SELECTEDVALUE('_AuxPeriod'[Selected Period])
+VAR PeriodoSeleccionado = SELECTEDVALUE('_AuxPeriod'[Selected Period ID])
 RETURN
     IF(
-        PeriodoSeleccionado = "MES",
-        "#1467BC", -- Color del texto (Negro) cuando está seleccionado 'MES'
-        "#FFFFFF00" -- Color Transparente cuando NO está seleccionado 'MES'
+        PeriodoSeleccionado = 4, -- 4 = MES
+        "#1467BC", -- Color del texto cuando está seleccionado 'MES'
+        "#FFFFFF00" -- Color transparente cuando NO está seleccionado 'MES'
     )
 
 // [1. Ventas]
 Crecimiento L4M =
-CALCULATE([Ventas L4M] - [Ventas L4M-1])
+[Ventas L4M] - [Ventas L4M-1]
 
 // [1. Ventas]
 Crecimiento L6M =
@@ -242,15 +242,15 @@ CALCULATE([Ventas L6M] - [Ventas L6M-1])
 
 // [1. Ventas]
 Crecimiento Mes =
-CALCULATE([Ventas Mes] - [Ventas Mes-1])
+[Ventas Mes] - [Ventas Mes-1]
 
 // [1. Ventas]
 Crecimiento Mes LY =
-CALCULATE([Ventas Mes]-[Ventas Mes LY])
+[Ventas Mes] - [Ventas Mes LY]
 
 // [1. Ventas]
 Crecimiento TAM =
-CALCULATE([Ventas TAM] - [Ventas TAM-1])
+[Ventas TAM] - [Ventas TAM-1]
 
 // [1. Ventas]
 Crecimiento Ventas Períodos LY Switch =
@@ -274,7 +274,7 @@ SWITCH (
 
 // [1. Ventas]
 Crecimiento YTD =
-CALCULATE([Ventas YTD]-[Ventas YTD-1])
+[Ventas YTD] - [Ventas YTD-1]
 
 // [4. Variables Texto]
 Fecha L6M =
@@ -290,12 +290,6 @@ VAR PeriodoAnteriorFechaFin = EOMONTH(FechaFin, -6)
 VAR PeriodoAnteriorFechaInicio = EOMONTH(FechaFin, -12) + 1
 RETURN
 "Ventas: " & FORMAT(PeriodoAnteriorFechaInicio, "mm/yyyy") & " - " & FORMAT(PeriodoAnteriorFechaFin, "mm/yyyy")
-
-// [4. Variables Texto]
-Fecha Último Período Cargado =
-VAR UltimaFecha = MAX(DIM_CALENDAR[Date])
-RETURN
-"Último Período Cargado: " & FORMAT(UltimaFecha, "MM/YYYY")
 
 // [4. Variables Texto]
 Fecha Último Período Cargado - Sell In =
@@ -414,10 +408,10 @@ DIVIDE(
 
 // [4. Variables Texto]
 Período de Comparación =
-VAR PeriodoSeleccionado = SELECTEDVALUE('_AuxPeriod'[Selected Period])
+VAR PeriodoSeleccionado = SELECTEDVALUE('_AuxPeriod'[Selected Period ID])
 RETURN
     IF(
-        PeriodoSeleccionado = "MES",
+        PeriodoSeleccionado = 4,
         "Período Mes vs Mes LY",
         BLANK()
     )
