@@ -17,7 +17,9 @@ MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "
 
 @st.cache_data
 def load():
-    t = {f.stem: pd.read_csv(f) for f in DATA.glob("*.csv") if not f.stem.startswith("flat")}
+    # Sin flat_* (derivado) ni las tablas territoriales (no las usa esta app; ~20 MB)
+    omitir = ("flat", "FACT_TERRITORIAL", "DIM_TERRITORIO")
+    t = {f.stem: pd.read_csv(f) for f in DATA.glob("*.csv") if not f.stem.startswith(omitir)}
     fact = (t["FACT_TABLE"]
             .merge(t["DIM_PROD"], on="Product ID", how="left")
             .merge(t["DIM_CHANNEL"], on="Channel ID", how="left")
